@@ -2,7 +2,7 @@
 
 **Make curiosity a superpower.** A free, open-source browser science playground for young explorers (suggested ages 7–12). Change a variable, observe the result, and unlock a discovery star.
 
-**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.9.0
+**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v1.0.0-rc.1
 
 ## Explore the labs
 
@@ -47,7 +47,7 @@ Read-aloud uses the browser's Speech Synthesis API only when it exposes a matchi
 
 ## Offline app and progress backup
 
-On HTTPS (including GitHub Pages) or localhost, a versioned service worker caches the entire application shell and all 24 labs after the first successful online setup. The app shows offline readiness; browser cache eviction or private browsing can remove offline data. Install via the browser's install prompt where available, or use Safari Share → Add to Home Screen on iOS. Updates are applied only when the learner selects Apply update (an update can also activate when old tabs close). No cloud sync is provided.
+On HTTPS (including GitHub Pages) or localhost, a versioned service worker caches the entire application shell and all 24 labs after the first successful online setup. The app verifies that the active worker has every required cached asset before showing offline readiness; browser cache eviction or private browsing can remove offline data. Install via the browser's install prompt where available, or use Safari Share → Add to Home Screen on iOS. Updates are applied only when the learner selects Apply update (an update can also activate when old tabs close). No cloud sync is provided.
 
 Export anonymous mission/quiz IDs and language/theme/reading preferences as JSON. Import validates the format and merges achievements instead of replacing existing progress. The backup is not encrypted and should be kept privately. Focus mode hides supplementary reading and quiz panels; exit to see them again. Native fullscreen is available only on supporting browsers.
 
@@ -105,6 +105,8 @@ Node.js 22+ recommended for development. The website itself needs no Node.js. Th
 Gravity excludes air resistance; orbits are circular and time-compressed; the circuit uses ideal resistance; colors are screen RGB; magnet strength is a qualitative proxy rather than a calibrated magnetic force model; plants use a simplified resource-limitation score. Earth science labs use an approximate dew point, qualitative volcano index, closed water budget, constant seismic wave speeds and simplified ocean attenuation/pressure. They are not hazard, weather, or diving forecasts. Life science models use fictional heart and lung inputs, idealized pH, representative sound speeds, and ordered life-cycle/digestive stages. No medical assessment, actual chemical mixing or audio output. Engineering models use ideal instantaneous forces, drag-free ball trajectories, ideal gears, small-angle pendulums, simple beam reactions, mass-distance moments and isolated one-dimensional collisions. They are not physical rocket, bridge or safety design tools. All lab pages explain their limitations.
 
 ## Release qualification
+
+**Release candidate:** this build is feature-frozen for qualification, not a claim of stable certification. The v0.9.0 test run passed Node, Chromium and Firefox but failed WebKit's emulated offline reload. RC1 tests unavailable-origin navigation on all three engines, with an additional emulated network-offline reload on Chromium and Firefox. The WebKit test does not establish physical Safari airplane-mode compatibility.
 
 See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Automated checks do not replace educator review or real-device accessibility and installation testing.
 

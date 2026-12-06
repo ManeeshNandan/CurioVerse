@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.1
+
+- Feature-frozen release candidate; no new science labs.
+- Added explicit release-shell version validation and cache completeness messages before offline readiness is shown.
+- Added seven release-policy and worker lifecycle tests.
+- Addressed WebKit browser-internal offline reload failure by requiring successful navigation with an unavailable HTTP origin for all engines; retain emulated network-offline reload in Chromium and Firefox. Physical Safari offline qualification remains open.
+- Documented prior exact-commit validation evidence and security/privacy reporting.
+
 ## 0.9.0
 
 - Localized all 24 core quizzes in Malayalam, Tamil and Hindi with selected learner navigation labels and companion feedback.
