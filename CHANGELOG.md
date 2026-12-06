@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.3
+
+- Added embedded SHA-256 validation for all 17 shell assets, independently verified by Node in CI.
+- Reject corrupted or mixed-version offline cache installation without deleting the prior release cache.
+- Added deterministic manifest regeneration/check script and three integrity regression tests.
+- Added three-engine real service-worker update test covering partial-deployment rejection, coherent update acceptance and cross-tab progress retention.
+
 ## 1.0.0-rc.2
 
 - Recorded RC1's successful three-engine CI and Pages deployment.

@@ -11,6 +11,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check app.js && node --check models.js && node --check earth-labs.js && node --check life-labs.js && node --check engineering-labs.js && node --check learning.js && node --check languages.js && node --check backup.js && node --check pwa.js && node --check sw.js && node --check classroom.js && node --check quiz-locales.js
+      - run: node scripts/update-shell-manifest.cjs --check
       - run: node --test tests/*.test.cjs
   browser:
     runs-on: ubuntu-24.04
@@ -27,3 +28,4 @@ jobs:
       - run: npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: node tests/browser.cjs ${{ matrix.engine }}
+      - run: node tests/update-browser.cjs ${{ matrix.engine }}
