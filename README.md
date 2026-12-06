@@ -2,7 +2,7 @@
 
 **Make curiosity a superpower.** A free, open-source browser science playground for young explorers (suggested ages 7–12). Change a variable, observe the result, and unlock a discovery star.
 
-**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.6.0
+**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.7.0
 
 ## Explore the labs
 
@@ -45,6 +45,12 @@ All 24 labs include concise companion explanations and translated titles in Mala
 
 Read-aloud uses the browser's Speech Synthesis API only when it exposes a matching on-device voice (`localService` true). No remote voice is selected; narration is disabled if no matching voice is available. Voice availability varies by browser and device. Reading mode enlarges educational text; dark mode changes surrounding UI while retaining science scene palettes. Preferences are stored locally, with no account.
 
+## Offline app and progress backup
+
+On HTTPS (including GitHub Pages) or localhost, a versioned service worker caches the entire application shell and all 24 labs after the first successful online setup. The app shows offline readiness; browser cache eviction or private browsing can remove offline data. Install via the browser's install prompt where available, or use Safari Share → Add to Home Screen on iOS. Updates are applied only when the learner selects Apply update (an update can also activate when old tabs close). No cloud sync is provided.
+
+Export anonymous mission/quiz IDs and language/theme/reading preferences as JSON. Import validates the format and merges achievements instead of replacing existing progress. The backup is not encrypted and should be kept privately. Focus mode hides supplementary reading and quiz panels; exit to see them again. Native fullscreen is available only on supporting browsers.
+
 ## Run locally
 
 Open `index.html` in a modern browser, or start a local server:
@@ -53,7 +59,7 @@ Open `index.html` in a modern browser, or start a local server:
 python3 -m http.server 8000
 ```
 
-Visit http://localhost:8000. There are no package installations or build steps.
+Visit http://localhost:8000. There are no package installations or build steps for the website. Offline/install features require HTTPS or localhost, not a file URL.
 
 ## Deploy to GitHub Pages
 
@@ -71,6 +77,9 @@ Visit http://localhost:8000. There are no package installations or build steps.
 - `models.js` — independent calculation models
 - `learning.js` — quiz catalog, filtering and local progress rules
 - `languages.js` — localized lesson summaries, preference validation and local voice selection
+- `backup.js` — validated anonymous backup format and merge rules
+- `sw.js`, `pwa.js`, `manifest.webmanifest` — versioned offline app and install/update controls
+- `tests/browser.cjs` — Chromium regression tests for repository-subpath hosting, all lab routes, learning, backup and offline reload
 - `tests/languages.test.cjs` — language coverage and preference/voice tests
 - `tests/learning.test.cjs` — catalog, progress, storage and filter tests
 - `earth-labs.js` — Earth science experiments and SVG scenes
@@ -84,7 +93,7 @@ node --test tests/*.test.cjs
 node --check app.js
 ```
 
-Node.js 22+ recommended for development. The website itself needs no Node.js. The GitHub Actions workflow runs syntax and unit checks on pushes and pull requests.
+Node.js 22+ recommended for development. The website itself needs no Node.js. The GitHub Actions workflow runs syntax, unit and Chromium browser checks on pushes and pull requests. To reproduce browser checks, install the pinned development-only Playwright version with `npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1`, then `npx playwright install chromium` and `node tests/browser.cjs`. No browser-test dependency ships in the application.
 
 ## Educational notes
 
@@ -92,7 +101,7 @@ Gravity excludes air resistance; orbits are circular and time-compressed; the ci
 
 ## Roadmap
 
-Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Offline PWA support, full interface/quiz localization and human translation review remain planned.
+Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Teacher resources, full interface/quiz localization, human translation review and cross-browser device qualification remain planned.
 
 ## License
 

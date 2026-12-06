@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+
+- Added install manifest, PNG app icons, repository-scoped versioned offline service worker and explicit update control.
+- Added validated anonymous JSON backup/merge, focus mode and optional native fullscreen.
+- Added CSP and referrer policy, ten backup/PWA tests and Chromium regression workflow.
+- Offline use requires first successful online setup and retained browser storage.
+
 ## 0.6.0
 
 - Added 72 concise companion translations for all 24 labs in Malayalam, Tamil and Hindi, including localized titles and search.

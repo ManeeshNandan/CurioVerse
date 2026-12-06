@@ -1,0 +1,6 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),manifest=JSON.parse(read('manifest.webmanifest')),sw=read('sw.js');
+test('manifest scope and launch URL are relative to repository',()=>{assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');assert.equal(manifest.id,'./');assert.equal(manifest.display,'standalone')});
+test('all local page assets and manifest icons are cached',()=>{const files=sw.match(/const FILES=\[(.*?)\];/s)[1].match(/'[^']+'/g).map(x=>x.slice(1,-1));for(const file of files)assert.ok(fs.existsSync(path.join(root,file)),file);for(const m of read('index.html').matchAll(/(?:src|href)="([^"#][^"]*)"/g)){assert.ok(files.includes(m[1]),m[1])}for(const icon of manifest.icons)assert.ok(files.includes(icon.src))});
+test('PNG icons have correct actual dimensions',()=>{for(const n of [192,512]){const b=fs.readFileSync(path.join(root,'icon-'+n+'.png'));assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(b.readUInt32BE(16),n);assert.equal(b.readUInt32BE(20),n)}});
+test('cache version matches website version',()=>assert.ok(read('index.html').includes('v'+sw.match(/VERSION='([^']+)'/)[1])));
