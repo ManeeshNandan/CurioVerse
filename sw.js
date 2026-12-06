@@ -1,10 +1,10 @@
 'use strict';
 // Cache only the versioned, same-origin application shell. Never intercept other sites.
-const VERSION='1.0.0-rc.4',PREFIX='curioverse-shell-'+encodeURIComponent(self.registration.scope)+'-',CACHE=PREFIX+VERSION;
+const VERSION='1.0.0',PREFIX='curioverse-shell-'+encodeURIComponent(self.registration.scope)+'-',CACHE=PREFIX+VERSION;
 const FILES=['index.html','style.css','models.js','earth-labs.js','life-labs.js','engineering-labs.js','learning.js','languages.js','backup.js','classroom.js','quiz-locales.js','app.js','pwa.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 // Generated SHA-256 manifest. See scripts/update-shell-manifest.cjs.
 const DIGESTS={
-  "index.html": "194cb1b69a64e7ef8924bfa39361637b09a3edab54d57ec67d4ae740632e58b6",
+  "index.html": "7b2e7ca26766933913d19ee9c57cc63cfccda05b90c7f8590d14bb60075758a9",
   "style.css": "de9c2a8b39d39b9ec809e23dec599220db4b4fb4537df207318aed0c00101713",
   "models.js": "7bcc1ce44c40974372b8e6a8b0e6cf62d5601702af924d9f2fb6e04a7548f533",
   "earth-labs.js": "9b6d85a1e7d5872b0fb87012d9ef7156040e0ccd5dcd66d03347a4f681bb7d65",

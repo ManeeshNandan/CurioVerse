@@ -29,3 +29,21 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: node tests/browser.cjs ${{ matrix.engine }}
       - run: node tests/update-browser.cjs ${{ matrix.engine }}
+  package:
+    needs: [test, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact-commit qualification archives
+        run: python3 scripts/package-release.py --commit HEAD --out dist
+      - name: Verify checksums and reproducibility
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          python3 scripts/package-release.py --commit HEAD --out /tmp/curioverse-repro
+          diff -r dist /tmp/curioverse-repro
+      - uses: actions/upload-artifact@v4
+        with:
+          name: curioverse-release-qualification
+          path: dist/
+          if-no-files-found: error

@@ -16,12 +16,17 @@ Commit `62f80d740acac8575ee9b1e346cac45cfcb7d1fa`, [CI run 47627927779](https://
 
 Commit `01f0ce3d7759eba2b698bae8fe80ea2b68f576ce`, [CI run 47628398315](https://github.com/ManeeshNandan/CurioVerse/actions/runs/47628398315): unit and asset integrity checks passed; all three browser jobs failed the service-worker update regression. Chromium and WebKit logs show the header reset to zero on a direct lab reload. [Pages run 47628397424](https://github.com/ManeeshNandan/CurioVerse/actions/runs/47628397424) succeeded. RC4 corrects the route-level header initialization and keeps the update checks mandatory.
 
-## RC4 and stable gates
+## RC4 qualification evidence
+
+Commit `c11d8777f1d64ef0253f0f8c9bff2ddde13be335`, [CI run 47628620544](https://github.com/ManeeshNandan/CurioVerse/actions/runs/47628620544): all four jobs passed, including Chromium, Firefox and WebKit full learning and update regression. [Pages run 47628620160](https://github.com/ManeeshNandan/CurioVerse/actions/runs/47628620160) succeeded. This is evidence for RC4, not the staged v1.0.0 commit.
+
+## v1.0.0 exact-commit and stable gates
 
 - [ ] All Node syntax, unit and worker lifecycle tests pass for the candidate commit.
 - [ ] Chromium, Firefox and WebKit regression jobs pass, including unavailable-origin navigation in each and emulated network-offline reload in Chromium/Firefox.
 - [ ] Every mission and both quizzes completed through browser controls; final level and sequential cross-tab reset/update pass.
 - [ ] SHA-256 manifest covers all cached bytes; partial update rejection and coherent update acceptance pass in all three engines.
+- [ ] Reproducible ZIP packaging and extracted-file verification pass; record artifact hashes.
 - [ ] GitHub Pages deployment for the exact candidate succeeds.
 - [ ] Educator review of scientific explanations, age suitability and worksheets.
 - [ ] Native-speaker review of translations.
@@ -29,4 +34,4 @@ Commit `01f0ce3d7759eba2b698bae8fe80ea2b68f576ce`, [CI run 47628398315](https://
 - [ ] Physical iOS, Android and desktop installation, true offline reload, update, narration and printing.
 - [ ] Dependency and security/privacy review, including hosting limitations described in SECURITY.md.
 
-Record evidence with environment, date and commit. Do not promote or tag a stable release before these gates are satisfied. Browser emulation is not physical-device evidence. RC4 retains 24 labs and all previously earned progress.
+Record evidence with environment, date and commit. Do not promote or tag a stable release before these gates are satisfied. Browser emulation is not physical-device evidence. v1.0.0 retains 24 labs and all previously earned progress. See [MANUAL_QA.md](MANUAL_QA.md) for a structured evidence form and [RELEASE.md](RELEASE.md) for publication steps.

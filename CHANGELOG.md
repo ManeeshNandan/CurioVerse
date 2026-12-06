@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 (release staging; not yet tagged)
+
+- Promoted the qualified RC4 source to the final version number without changing the science models, UI behavior or achievement format.
+- Updated offline shell version and verified asset hashes through the existing CI gate.
+- Added reproducible source and static-site ZIP packaging, SHA-256 checksums and archive-content verification after all automated test jobs pass.
+- Added release and manual qualification instructions. Stable publication remains blocked by exact-commit and manual qualification.
+
 ## 1.0.0-rc.4
 
 - Fixed the progress header on every initial or reloaded route, including direct lab and classroom links. The previous update regression showed the default zero-star header even with saved achievements.

@@ -2,7 +2,13 @@
 
 **Make curiosity a superpower.** A free, open-source browser science playground for young explorers (suggested ages 7–12). Change a variable, observe the result, and unlock a discovery star.
 
-**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v1.0.0-rc.4
+**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v1.0.0 release staging
+
+[![Validation](https://github.com/ManeeshNandan/CurioVerse/actions/workflows/ci.yml/badge.svg)](https://github.com/ManeeshNandan/CurioVerse/actions/workflows/ci.yml)
+
+**24 interactive laboratories · 48 quiz questions · 24 worksheets and 24 teacher guides · 4 learning languages · No runtime dependencies.**
+
+[Teacher resource centre](https://maneeshnandan.github.io/CurioVerse/#classroom) · [Installation](#run-locally) · [Security and privacy](SECURITY.md) · [License](LICENSE)
 
 ## Explore the labs
 
@@ -84,7 +90,7 @@ Visit http://localhost:8000. There are no package installations or build steps f
 - `backup.js` — validated anonymous backup format and merge rules
 - `classroom.js` — lesson plans, learning paths, glossary and extra practice
 - `sw.js`, `pwa.js`, `manifest.webmanifest` — versioned offline app and install/update controls
-- `tests/browser.cjs` — Chromium regression tests for repository-subpath hosting, all lab routes, learning, backup and offline reload
+- `tests/browser.cjs` — Chromium, Firefox and WebKit regression tests for repository-subpath hosting, all lab routes, learning, backup and offline reload
 - `tests/languages.test.cjs` — language coverage and preference/voice tests
 - `tests/learning.test.cjs` — catalog, progress, storage and filter tests
 - `earth-labs.js` — Earth science experiments and SVG scenes
@@ -106,13 +112,17 @@ Gravity excludes air resistance; orbits are circular and time-compressed; the ci
 
 ## Release qualification
 
-**Release candidate:** this build is feature-frozen for qualification, not a claim of stable certification. RC4 fixes the achievement header after direct-route reloads; RC3 exposed this defect in all three update-test engines. The v0.9.0 test run passed Node, Chromium and Firefox but failed WebKit's emulated offline reload. RC1 passed all four CI jobs and Pages deployment. RC2 retains unavailable-origin navigation on all three engines, with an additional emulated network-offline reload on Chromium and Firefox. The WebKit test does not establish physical Safari airplane-mode compatibility.
+**v1.0.0 release staging:** RC4 passed all four validation jobs (including the three-engine upgrade tests) and Pages deployment. The version-number promotion is staged on main, not a published stable tag. The exact v1.0.0 commit must independently pass the same validation and packaging gates; manual review remains open. The v0.9.0 test run passed Node, Chromium and Firefox but failed WebKit's emulated offline reload. RC1 passed all four CI jobs and Pages deployment. RC2 retains unavailable-origin navigation on all three engines, with an additional emulated network-offline reload on Chromium and Firefox. The WebKit test does not establish physical Safari airplane-mode compatibility.
 
 RC3 adds SHA-256 validation of every cached asset during service-worker installation, rejecting mixed or corrupted releases while leaving the previous cache intact. Run `node scripts/update-shell-manifest.cjs` after changing cached assets; CI independently checks the generated digest manifest. This checks release consistency, not authenticity against a compromised host. A dedicated three-engine update test exercises rejection of a partial deployment and acceptance of a coherent successor across open tabs. RC2 expands browser checks to complete every mission and both quiz sets, unlock the final level, and verify sequential cross-tab progress and reset. Tabs synchronize via browser storage events and read the latest saved state before adding achievements. LocalStorage is not transactional: exactly simultaneous writes are not guaranteed conflict-free. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Automated checks do not replace educator review or real-device accessibility and installation testing.
 
+## Release packages
+
+After syntax/unit, integrity and all three browser jobs pass, CI generates reproducible source and standalone web ZIP archives from the exact tested Git commit, together with SHA256SUMS and commit metadata. These are qualification artifacts, not a published stable release. See [release instructions](RELEASE.md) and [manual qualification guide](MANUAL_QA.md).
+
 ## Roadmap
 
-Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Remaining interface and practice-question localization, educator and translation review, and physical-device qualification remain planned.
+The 1.0 feature scope is frozen. Future minor releases may expand translated practice questions and classroom content, improve animations and add labs. Manual educational, accessibility and device qualification remains open.
 
 ## License
 
