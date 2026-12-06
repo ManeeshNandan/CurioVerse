@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+
+- Added 24 lab-specific lesson plans, printable student worksheets and teacher guides, five guided learning paths and a searchable 30-term glossary.
+- Added 24 optional practice questions without changing the original achievement score.
+- Included classroom resources in the offline cache; added seven classroom unit tests and expanded Chromium coverage.
+- Classroom resources are English drafts, not an accredited curriculum.
+
 ## 0.7.0
 
 - Added install manifest, PNG app icons, repository-scoped versioned offline service worker and explicit update control.

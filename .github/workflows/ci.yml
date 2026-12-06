@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.js && node --check models.js && node --check earth-labs.js && node --check life-labs.js && node --check engineering-labs.js && node --check learning.js && node --check languages.js && node --check backup.js && node --check pwa.js && node --check sw.js
+      - run: node --check app.js && node --check models.js && node --check earth-labs.js && node --check life-labs.js && node --check engineering-labs.js && node --check learning.js && node --check languages.js && node --check backup.js && node --check pwa.js && node --check sw.js && node --check classroom.js
       - run: node --test tests/*.test.cjs
   browser:
     runs-on: ubuntu-24.04

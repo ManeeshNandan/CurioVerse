@@ -16,7 +16,7 @@ const labs=[
 ...life.labs,
 ...engineering.labs
 ];
-const L=window.CurioLearning,ids=labs.map(l=>l.id);
+const L=window.CurioLearning,C=window.CurioClassroom,ids=labs.map(l=>l.id);
 let storage;try{storage=window.localStorage}catch{}
 let saved=L.load(storage,L.keys.missions,ids),quizzes=L.load(storage,L.keys.quizzes,ids);
 const I=window.CurioLanguages,prefsKey='curioverse-preferences-v1';
@@ -74,9 +74,12 @@ function renderQuiz(){
   };return b;
  }));
 }
+function renderExtra(){
+ const q=C.question(lab.id);$('extra-question').textContent=q[0];$('extra-feedback').textContent='';$('extra-options').replaceChildren(...q[1].map((answer,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=answer;b.onclick=()=>{for(const other of $('extra-options').children)other.removeAttribute('data-result');b.dataset.result=i===q[2]?'correct':'retry';$('extra-feedback').textContent=i===q[2]?'✓ '+q[3]:'Try another answer.'};return b}));
+}
 function cards(){ const searchable=labs.map(l=>{const t=I.lesson(l.id,prefs.language);return t?{...l,desc:l.desc+' '+t.join(' ')}:l});const filtered=L.filter(searchable,$('lab-search').value,$('lab-category').value,$('lab-status').value,saved,quizzes);$('results-count').textContent=filtered.length?filtered.length+' of '+labs.length+' labs shown':'No matching labs. Try another search or filter.';$('lab-grid').replaceChildren(...filtered.map(l=>{const b=document.createElement('button');b.className='lab-card';b.dataset.lab=l.id;b.style.setProperty('--tile',l.color);b.innerHTML=`<span class="tile-art" aria-hidden="true">${l.icon}</span><span class="tile-name">${l.name} ${saved.has(l.id)?'⭐':''}${quizzes.has(l.id)?' ✓':''}</span><span class="tile-desc">${labs.find(item=>item.id===l.id).desc}</span><span class="tile-link">Open lab →</span>`;const t=I.lesson(l.id,prefs.language);if(t){const name=document.createElement('span');name.className='localized-name';name.lang=prefs.language;name.textContent=t[0];b.querySelector('.tile-name').after(name);}b.onclick=()=>location.hash=l.id;return b;}));}
 function stop(){cancelAnimationFrame(raf);raf=0;last=0;}
-function route(){const id=location.hash.slice(1),next=labs.find(l=>l.id===id);stop();stopSpeech();document.documentElement.classList.remove('focus-mode');$('focus-mode').setAttribute('aria-pressed','false');$('focus-mode').textContent='Focus mode';if(!next){lab=null;$('landing').hidden=false;$('experiment').hidden=true;cards();stars();if(id==='labs')$('labs').scrollIntoView();else window.scrollTo(0,0);return;}lab=next;state={...lab.initial};runtime={time:0,angle:0,running:false,done:false};$('landing').hidden=true;$('experiment').hidden=false;$('lab-heading').innerHTML=`<div class="lab-header"><span class="eyebrow">SCIENCE EXPLORER / ${labs.indexOf(lab)+1} OF ${labs.length}</span><h1>${lab.icon} ${lab.name}</h1><p>${lab.desc}</p></div>`;$('mission').textContent=lab.mission;$('explanation').textContent=lab.explanation;$('limit').textContent=lab.limit;$('feedback').textContent='';buildControls();draw();renderQuiz();renderLanguage();window.scrollTo(0,0);$('main').focus({preventScroll:true});}
+function route(){const id=location.hash.slice(1),next=labs.find(l=>l.id===id);stop();stopSpeech();document.documentElement.classList.remove('focus-mode');$('focus-mode').setAttribute('aria-pressed','false');$('focus-mode').textContent='Focus mode';$('classroom').hidden=id!=='classroom';if(id==='classroom'){lab=null;$('landing').hidden=true;$('experiment').hidden=true;renderClassroom();window.scrollTo(0,0);$('main').focus({preventScroll:true});return;}if(!next){lab=null;$('landing').hidden=false;$('experiment').hidden=true;cards();stars();if(id==='labs')$('labs').scrollIntoView();else window.scrollTo(0,0);return;}lab=next;state={...lab.initial};runtime={time:0,angle:0,running:false,done:false};$('landing').hidden=true;$('experiment').hidden=false;$('lab-heading').innerHTML=`<div class="lab-header"><span class="eyebrow">SCIENCE EXPLORER / ${labs.indexOf(lab)+1} OF ${labs.length}</span><h1>${lab.icon} ${lab.name}</h1><p>${lab.desc}</p></div>`;$('mission').textContent=lab.mission;$('explanation').textContent=lab.explanation;$('limit').textContent=lab.limit;$('feedback').textContent='';buildControls();draw();renderQuiz();renderExtra();renderLanguage();window.scrollTo(0,0);$('main').focus({preventScroll:true});}
 function buildControls(){const box=$('inputs');box.replaceChildren();for(const f of lab.fields){const wrap=document.createElement('div');wrap.className='field';const label=document.createElement('label');label.htmlFor='control-'+f.key;label.textContent=f.label;let input;if(f.options){input=document.createElement('select');for(const option of f.options){const o=document.createElement('option');o.value=option;o.textContent=option;input.append(o);}}else{input=document.createElement('input');input.type='range';input.min=f.min;input.max=f.max;input.step=f.step;const output=document.createElement('output');output.id='value-'+f.key;output.textContent=state[f.key]+f.unit;label.append(output);}input.id=label.htmlFor;input.value=state[f.key];input.addEventListener('input',()=>{state[f.key]=f.options?input.value:Number(input.value);if(!f.options)$('value-'+f.key).textContent=state[f.key]+f.unit;if(lab.id==='gravity'){stop();runtime={time:0,angle:0,running:false,done:false};actionLabel();} $('feedback').textContent='';draw();});wrap.append(label,input);box.append(wrap);}const a=$('actions');a.replaceChildren();if(['gravity','orbit'].includes(lab.id)){const b=document.createElement('button');b.id='run';b.className='primary';b.onclick=toggle;a.append(b);actionLabel();}}
 function actionLabel(){const b=$('run');if(b)b.textContent=runtime.running?'⏸ Pause':lab.id==='gravity'?(runtime.done?'↺ Drop again':runtime.time?'▶ Resume':'▶ Drop ball'):'▶ Start orbit';}
 function toggle(){if(runtime.running){runtime.running=false;stop();actionLabel();return;}if(runtime.done){runtime.time=0;runtime.done=false;}runtime.running=true;last=0;actionLabel();raf=requestAnimationFrame(tick);}
@@ -118,9 +121,36 @@ $('backup-file').onchange=async()=>{
   if(!window.confirm('Merge these discoveries and quizzes with your current progress and restore the backup preferences?'))return;
   saved=B.merge(saved,data.missions);quizzes=B.merge(quizzes,data.quizzes);prefs=data.preferences;
   const a=L.save(storage,L.keys.missions,saved),b=L.save(storage,L.keys.quizzes,quizzes);let c=false;try{storage.setItem(prefsKey,JSON.stringify(prefs));c=true}catch{}
-  stopSpeech();applyPrefs();stars();cards();$('backup-status').textContent=a&&b&&c?'Backup imported. Existing discoveries were preserved.':'Backup imported for this session; browser storage is unavailable.';
+  stopSpeech();applyPrefs();stars();cards();if(!$('classroom').hidden)renderClassroom();$('backup-status').textContent=a&&b&&c?'Backup imported. Existing discoveries were preserved.':'Backup imported for this session; browser storage is unavailable.';
  }catch(e){$('backup-status').textContent=e instanceof Error?e.message:'Unable to import backup.'}
 };
 $('focus-mode').onclick=()=>{const active=document.documentElement.classList.toggle('focus-mode');$('focus-mode').setAttribute('aria-pressed',String(active));$('focus-mode').textContent=active?'Exit focus mode':'Focus mode';};
 if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){$('fullscreen').hidden=false;$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('experiment').requestFullscreen()}catch{}};document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});}
+function element(tag,value,cls){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e}
+function labLink(id){const l=labs.find(x=>x.id===id),a=element('a',l.icon+' '+l.name,'quiet');a.href='#'+id;return a}
+function renderClassroom(){
+ $('learning-paths').replaceChildren(...C.paths.map(p=>{const box=element('article',undefined,'path-card'),pr=C.pathProgress(p,saved,quizzes);box.append(element('h3',p.title),element('p','Ages '+p.age+' · about '+p.minutes+' min · '+pr.done+'/'+pr.total+' labs completed','muted'),element('p',p.goal));const links=element('div',undefined,'path-links');links.append(...p.ids.map(labLink));box.append(links);return box}));renderPlan();renderGlossary();
+}
+function renderPlan(){
+ const id=$('teacher-lab').value,p=C.plan(id),l=labs.find(x=>x.id===id);if(!p||!l)return;
+ const box=$('teacher-plan');box.replaceChildren(element('h3',l.name),element('p','Learning objective: '+p[0]),element('p','Predict: What do you think will happen?'),element('p','Explore: '+p[1]),element('p','Record and explain: '+p[2]),element('p','Suggested teacher discussion: '+p[3]),element('p','Model limitation: '+l.limit,'muted'),labLink(id));
+}
+function renderGlossary(){const rows=C.searchGlossary($('glossary-search').value);$('glossary-results').replaceChildren(...rows.map(([term,definition,id])=>{const d=element('article',undefined,'glossary-row');d.append(element('h3',term),element('p',definition),labLink(id));return d}));if(!rows.length)$('glossary-results').append(element('p','No matching terms.'))}
+function printResource(teacher){
+ const id=$('teacher-lab').value,p=C.plan(id),l=labs.find(x=>x.id===id);if(!p||!l)return;
+ const q=L.questions[id],extra=C.question(id),sheet=element('article',undefined,'worksheet-sheet');
+ sheet.append(element('p','CURIOVERSE · '+(teacher?'TEACHER GUIDE':'STUDENT WORKSHEET')),element('h1',l.name),element('p','Learning objective: '+p[0]),element('h2','1. Predict'),element('p','What do you think will happen when you change one variable?'),element('h2','2. Experiment'),element('p',p[1]),element('h2','3. Record and explain'),element('p',p[2]));
+ if(!teacher)for(let i=0;i<4;i++)sheet.append(element('div',undefined,'answer-line'));
+ sheet.append(element('h2','4. Check your understanding'),element('p',q[1]),element('p',q[2].map((a,i)=>String.fromCharCode(65+i)+'. '+a).join('   ')),element('p',extra[0]),element('p',extra[1].map((a,i)=>String.fromCharCode(65+i)+'. '+a).join('   ')));
+ if(teacher)sheet.append(element('h2','Teacher notes and answers'),element('p',p[3]),element('p','Question 1: '+q[2][q[3]]+' — '+q[4]),element('p','Question 2: '+extra[1][extra[2]]+' — '+extra[3]));
+ else for(let i=0;i<3;i++)sheet.append(element('div',undefined,'answer-line'));
+ sheet.append(element('p','Model limitation: '+l.limit,'muted'),element('small','Free educational resource · CurioVerse · MIT License · mane eshnandan.github.io/CurioVerse/'.replace('mane esh','maneesh')));
+ $('print-classroom').replaceChildren(sheet);$('print-classroom').hidden=false;document.documentElement.classList.add('printing-classroom');
+ try{window.print()}finally{finishClassroomPrint()}
+}
+function finishClassroomPrint(){$('print-classroom').hidden=true;document.documentElement.classList.remove('printing-classroom')}
+$('teacher-lab').replaceChildren(...labs.map(l=>{const o=element('option',l.name);o.value=l.id;return o}));
+$('teacher-lab').onchange=renderPlan;$('glossary-search').oninput=renderGlossary;
+$('print-worksheet').onclick=()=>printResource(false);$('print-teacher').onclick=()=>printResource(true);
+window.addEventListener('afterprint',finishClassroomPrint);
 applyPrefs();route();

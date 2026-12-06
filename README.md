@@ -2,7 +2,7 @@
 
 **Make curiosity a superpower.** A free, open-source browser science playground for young explorers (suggested ages 7–12). Change a variable, observe the result, and unlock a discovery star.
 
-**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.7.0
+**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.8.0
 
 ## Explore the labs
 
@@ -51,6 +51,10 @@ On HTTPS (including GitHub Pages) or localhost, a versioned service worker cache
 
 Export anonymous mission/quiz IDs and language/theme/reading preferences as JSON. Import validates the format and merges achievements instead of replacing existing progress. The backup is not encrypted and should be kept privately. Focus mode hides supplementary reading and quiz panels; exit to see them again. Native fullscreen is available only on supporting browsers.
 
+## Classroom resources
+
+Open **Teacher & classroom resources** from the home page, or use the `#classroom` link. All 24 labs have a specific learning objective, guided experiment, discussion prompts, printable student worksheet and separate teacher guide with answers. Five suggested learning paths cover all labs, and a searchable 30-term glossary links to relevant experiments. Every lab has an optional second practice question (48 questions total); the original 48-point achievement system is unchanged. Suggested ages and durations are flexible estimates, not formal curriculum alignment. Classroom materials and additional questions are in English and await educator review. No student names or classroom records are collected. All resources are included in the offline application shell.
+
 ## Run locally
 
 Open `index.html` in a modern browser, or start a local server:
@@ -78,6 +82,7 @@ Visit http://localhost:8000. There are no package installations or build steps f
 - `learning.js` — quiz catalog, filtering and local progress rules
 - `languages.js` — localized lesson summaries, preference validation and local voice selection
 - `backup.js` — validated anonymous backup format and merge rules
+- `classroom.js` — lesson plans, learning paths, glossary and extra practice
 - `sw.js`, `pwa.js`, `manifest.webmanifest` — versioned offline app and install/update controls
 - `tests/browser.cjs` — Chromium regression tests for repository-subpath hosting, all lab routes, learning, backup and offline reload
 - `tests/languages.test.cjs` — language coverage and preference/voice tests
@@ -101,7 +106,7 @@ Gravity excludes air resistance; orbits are circular and time-compressed; the ci
 
 ## Roadmap
 
-Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Teacher resources, full interface/quiz localization, human translation review and cross-browser device qualification remain planned.
+Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Full interface/quiz localization, educator and translation review, and cross-browser device qualification remain planned.
 
 ## License
 

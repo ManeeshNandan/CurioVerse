@@ -1,0 +1,9 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),C=require('../classroom.js'),L=require('../learning.js');
+const ids=Object.keys(L.questions);
+test('each laboratory has a specific lesson plan',()=>{assert.deepEqual(Object.keys(C.plans).sort(),ids.sort());for(const id of ids){const p=C.plan(id);assert.equal(p.length,4);assert.ok(p.every(s=>s.length>15))}});
+test('all 24 labs have additional valid practice questions',()=>{assert.deepEqual(Object.keys(C.extra).sort(),ids.sort());for(const id of ids){const q=C.question(id);assert.equal(q.length,4);assert.equal(q[1].length,3);assert.equal(new Set(q[1]).size,3);assert.ok(Number.isInteger(q[2])&&q[2]>=0&&q[2]<3);assert.ok(q[3].length>10)}});
+test('five paths cover every lab without invalid identifiers',()=>{assert.equal(C.paths.length,5);assert.deepEqual([...new Set(C.paths.flatMap(p=>p.ids))].sort(),ids.sort());for(const p of C.paths){assert.equal(new Set(p.ids).size,p.ids.length);assert.ok(p.minutes>0&&p.goal.length>10)}});
+test('path completion needs both mission and original quiz',()=>{const p=C.paths[0],a=new Set(p.ids);assert.deepEqual(C.pathProgress(p,a,new Set()),{done:0,total:p.ids.length});assert.deepEqual(C.pathProgress(p,a,a),{done:p.ids.length,total:p.ids.length})});
+test('glossary has 30 distinct terms with valid lab links',()=>{assert.equal(C.glossary.length,30);assert.equal(new Set(C.glossary.map(x=>x[0])).size,30);assert.ok(C.glossary.every(x=>ids.includes(x[2])&&x[1].length>10))});
+test('glossary search is case insensitive and supports no results',()=>{assert.ok(C.searchGlossary('  GRAVITY ').some(x=>x[0]==='Gravity'));assert.equal(C.searchGlossary('zzzzzz').length,0);assert.equal(C.searchGlossary('').length,30)});
+test('unknown and inherited keys are not valid educational content',()=>{for(const id of ['bad','__proto__','constructor']){assert.equal(C.plan(id),null);assert.equal(C.question(id),null)}});
