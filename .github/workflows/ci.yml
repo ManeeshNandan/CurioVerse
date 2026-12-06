@@ -10,5 +10,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.js && node --check models.js && node --check earth-labs.js && node --check life-labs.js && node --check engineering-labs.js && node --check learning.js
+      - run: node --check app.js && node --check models.js && node --check earth-labs.js && node --check life-labs.js && node --check engineering-labs.js && node --check learning.js && node --check languages.js
       - run: node --test tests/*.test.cjs

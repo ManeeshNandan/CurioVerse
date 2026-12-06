@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Added 72 concise companion translations for all 24 labs in Malayalam, Tamil and Hindi, including localized titles and search.
+- Added opt-in narration using matching on-device voices only, persistent dark theme and larger reading text.
+- Added seven automated language/preference/voice-selection tests. Full UI and quizzes remain English; translations await human review.
+
 ## 0.5.0
 
 - Added one knowledge-check quiz per lab with explanatory feedback.

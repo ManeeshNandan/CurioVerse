@@ -2,7 +2,7 @@
 
 **Make curiosity a superpower.** A free, open-source browser science playground for young explorers (suggested ages 7–12). Change a variable, observe the result, and unlock a discovery star.
 
-**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.5.0
+**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.6.0
 
 ## Explore the labs
 
@@ -33,11 +33,17 @@
 | ⚖️ Balance | Change weights and lever arms | Moment equilibrium |
 | 🧱 Collision | Compare cart masses and bounciness | Momentum and kinetic energy |
 
-Twenty-four discovery missions, responsive layouts, native keyboard-accessible controls, reset buttons, plain-language explanations, local discovery progress, and no external services. All experiments are simplified educational models, not laboratory-grade simulations. No account, analytics, advertising, cookies, backend or database. Only completed mission and quiz identifiers are saved in localStorage when available; progress stays in the browser and can be cleared using Reset my progress or browser site settings. The hosting provider may process standard connection information.
+Twenty-four discovery missions, responsive layouts, native keyboard-accessible controls, reset buttons, plain-language explanations, local discovery progress, and no external services. All experiments are simplified educational models, not laboratory-grade simulations. No account, analytics, advertising, cookies, backend or database. Only completed mission and quiz identifiers and language/theme/reading preferences are saved in localStorage when available; progress stays in the browser and can be cleared using Reset my progress or browser site settings. The hosting provider may process standard connection information.
 
 ## Learning journey
 
 Each of the 24 labs now has one knowledge-check quiz with explanatory feedback. Earn one progress point per completed mission and one per correct quiz; repeated answers do not inflate progress. Six explorer titles, four milestone badges, a combined subject/search/completion filter and a personal progress dashboard help learners explore at their own pace. Complete five labs and their quizzes to unlock an anonymous printable discovery certificate. This is an informal educational milestone, not an accredited qualification. No names, profiles, leaderboard, or server-side records are collected. Progress is device/browser specific.
+
+## Language and accessibility
+
+All 24 labs include concise companion explanations and translated titles in Malayalam, Tamil and Hindi (72 localized lesson summaries), in addition to the original English lessons. Search includes localized titles and summaries. The language selector, narration controls and fallback notices are translated. The main interface, full explanations, numerical readouts, missions, quizzes and certificates remain in English. Translations are initial drafts awaiting human educator/native-speaker review.
+
+Read-aloud uses the browser's Speech Synthesis API only when it exposes a matching on-device voice (`localService` true). No remote voice is selected; narration is disabled if no matching voice is available. Voice availability varies by browser and device. Reading mode enlarges educational text; dark mode changes surrounding UI while retaining science scene palettes. Preferences are stored locally, with no account.
 
 ## Run locally
 
@@ -64,6 +70,8 @@ Visit http://localhost:8000. There are no package installations or build steps.
 - `app.js` — lab controls, SVG visualizations, routing and missions
 - `models.js` — independent calculation models
 - `learning.js` — quiz catalog, filtering and local progress rules
+- `languages.js` — localized lesson summaries, preference validation and local voice selection
+- `tests/languages.test.cjs` — language coverage and preference/voice tests
 - `tests/learning.test.cjs` — catalog, progress, storage and filter tests
 - `earth-labs.js` — Earth science experiments and SVG scenes
 - `life-labs.js` — life science, chemistry and sound experiments
@@ -84,7 +92,7 @@ Gravity excludes air resistance; orbits are circular and time-compressed; the ci
 
 ## Roadmap
 
-Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Multilingual learning and narration are future features; they are not included in v0.5.0.
+Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Offline PWA support, full interface/quiz localization and human translation review remain planned.
 
 ## License
 
