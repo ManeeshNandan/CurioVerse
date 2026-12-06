@@ -1,0 +1,13 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),L=require('../learning.js'),M=require('../models.js');
+require('../earth-labs.js');require('../life-labs.js');require('../engineering-labs.js');
+const slider=(key,label,min,max,step,unit='')=>({key,label,min,max,step,unit}),choice=(key,label,options)=>({key,label,options});
+const core=['gravity','orbit','circuit','light','magnet','nature'];
+const labs=[...core.map(id=>({id,name:id,desc:id})),...['CurioEarth','CurioLife','CurioEngineering'].flatMap(name=>globalThis[name](M,slider,choice).labs)];
+const ids=labs.map(l=>l.id),empty=new Set();
+test('one valid quiz and category for each of 24 labs',()=>{assert.equal(ids.length,24);assert.deepEqual(Object.keys(L.questions).sort(),[...ids].sort());for(const id of ids){const q=L.questions[id];assert.ok(L.categories.includes(q[0]));assert.equal(q[2].length,3);assert.equal(q[2].filter((_,i)=>L.check(id,i)).length,1);assert.ok(q[4].length>10);assert.equal(L.check(id,-1),false)}});
+test('malformed, duplicate and unknown stored data are rejected',()=>{assert.equal(L.clean('{',ids).size,0);assert.deepEqual([...L.clean(JSON.stringify(['gravity','gravity','bad',42]),ids)],['gravity'])});
+test('legacy discoveries remain separate from quizzes',()=>{const p=L.summary(new Set(['gravity']),empty,ids);assert.equal(p.m,1);assert.equal(p.q,0);assert.equal(p.complete,0);assert.equal(p.points,1);assert.equal(p.max,48)});
+test('certificate unlock requires five fully completed labs',()=>{const five=new Set(ids.slice(0,5));assert.equal(L.summary(five,empty,ids).eligible,false);assert.equal(L.summary(five,new Set(ids.slice(1,6)),ids).eligible,false);assert.equal(L.summary(five,five,ids).eligible,true)});
+test('all challenges unlock the highest level and remain idempotent',()=>{const all=new Set(ids);all.add(ids[0]);const p=L.summary(all,all,ids);assert.equal(p.level,'Curiosity Champion');assert.equal(p.points,48);assert.equal(p.complete,24)});
+test('search and combined subject and completion filters',()=>{const one=new Set(['gravity']);assert.deepEqual(L.filter(labs,' GRAVITY ','physics','complete',one,one).map(l=>l.id),['gravity']);assert.equal(L.filter(labs,'gravity','earth','all',one,one).length,0);assert.ok(!L.filter(labs,'','all','new',one,one).some(l=>l.id==='gravity'))});
+test('storage round trip and unavailable storage fail safely',()=>{const data=new Map(),s={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};assert.equal(L.save(s,L.keys.missions,new Set(['gravity'])),true);assert.deepEqual([...L.load(s,L.keys.missions,ids)],['gravity']);assert.equal(L.load(undefined,L.keys.quizzes,ids).size,0);assert.equal(L.save(undefined,L.keys.quizzes,empty),false)});

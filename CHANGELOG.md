@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Added one knowledge-check quiz per lab with explanatory feedback.
+- Added local progress dashboard, six explorer titles, four milestones and anonymous printable certificate unlocked after five fully completed labs.
+- Added search, subject and completion filters and confirmed reset of local progress.
+- Preserved legacy mission storage, added seven learning tests, updated README and CI.
+
 ## 0.4.0
 
 - Added seven engineering labs: virtual rocket, ball flight, gears, pendulum, bridge, balance and collisions.

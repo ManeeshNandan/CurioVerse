@@ -16,12 +16,32 @@ const labs=[
 ...life.labs,
 ...engineering.labs
 ];
-let saved=new Set();try{const data=JSON.parse(localStorage.getItem('curioverse-stars-v1')||'[]');if(Array.isArray(data))saved=new Set(data.filter(x=>labs.some(l=>l.id===x)));}catch{}
+const L=window.CurioLearning,ids=labs.map(l=>l.id);
+let storage;try{storage=window.localStorage}catch{}
+let saved=L.load(storage,L.keys.missions,ids),quizzes=L.load(storage,L.keys.quizzes,ids);
 let lab=null,state={},runtime={},raf=0,last=0;
-function stars(){ $('stars').textContent=`⭐ ${saved.size} / ${labs.length}`; }
-function cards(){ $('lab-grid').replaceChildren(...labs.map(l=>{const b=document.createElement('button');b.className='lab-card';b.dataset.lab=l.id;b.style.setProperty('--tile',l.color);b.innerHTML=`<span class="tile-art" aria-hidden="true">${l.icon}</span><span class="tile-name">${l.name} ${saved.has(l.id)?'⭐':''}</span><span class="tile-desc">${l.desc}</span><span class="tile-link">Open lab →</span>`;b.onclick=()=>location.hash=l.id;return b;}));}
+function stars(){
+ $('stars').textContent='⭐ '+saved.size+' / '+labs.length;
+ const p=L.summary(saved,quizzes,ids);
+ $('progress-title').textContent=p.level;
+ $('progress-summary').textContent=p.m+' of '+labs.length+' discoveries · '+p.q+' quizzes · '+p.complete+' fully completed labs';
+ $('progress-bar').max=p.max;$('progress-bar').value=p.points;
+ $('awards').replaceChildren(...p.awards.map(a=>{const el=document.createElement('span');el.textContent='★ '+a;return el}));
+ $('certificate').disabled=!p.eligible;$('certificate').title=p.eligible?'Print your learning milestone':'Complete five labs and their quizzes to unlock';
+}
+function renderQuiz(){
+ const q=L.questions[lab.id];$('quiz-question').textContent=q[1];$('quiz-feedback').textContent=quizzes.has(lab.id)?'✓ Quiz completed. You can practise again.':'';
+ $('quiz-options').replaceChildren(...q[2].map((answer,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=answer;
+  b.onclick=()=>{const correct=L.check(lab.id,i);if(correct){quizzes.add(lab.id);L.save(storage,L.keys.quizzes,quizzes);stars();}
+   for(const other of $('quiz-options').children)other.removeAttribute('data-result');b.dataset.result=correct?'correct':'retry';
+   $('quiz-feedback').textContent=correct?'✓ '+q[4]:'Try another answer. Explore the lab for a clue.';
+  };return b;
+ }));
+}
+function cards(){ const filtered=L.filter(labs,$('lab-search').value,$('lab-category').value,$('lab-status').value,saved,quizzes);$('results-count').textContent=filtered.length?filtered.length+' of '+labs.length+' labs shown':'No matching labs. Try another search or filter.';$('lab-grid').replaceChildren(...filtered.map(l=>{const b=document.createElement('button');b.className='lab-card';b.dataset.lab=l.id;b.style.setProperty('--tile',l.color);b.innerHTML=`<span class="tile-art" aria-hidden="true">${l.icon}</span><span class="tile-name">${l.name} ${saved.has(l.id)?'⭐':''}${quizzes.has(l.id)?' ✓':''}</span><span class="tile-desc">${l.desc}</span><span class="tile-link">Open lab →</span>`;b.onclick=()=>location.hash=l.id;return b;}));}
 function stop(){cancelAnimationFrame(raf);raf=0;last=0;}
-function route(){const id=location.hash.slice(1),next=labs.find(l=>l.id===id);stop();if(!next){lab=null;$('landing').hidden=false;$('experiment').hidden=true;cards();stars();if(id==='labs')$('labs').scrollIntoView();else window.scrollTo(0,0);return;}lab=next;state={...lab.initial};runtime={time:0,angle:0,running:false,done:false};$('landing').hidden=true;$('experiment').hidden=false;$('lab-heading').innerHTML=`<div class="lab-header"><span class="eyebrow">SCIENCE EXPLORER / ${labs.indexOf(lab)+1} OF ${labs.length}</span><h1>${lab.icon} ${lab.name}</h1><p>${lab.desc}</p></div>`;$('mission').textContent=lab.mission;$('explanation').textContent=lab.explanation;$('limit').textContent=lab.limit;$('feedback').textContent='';buildControls();draw();window.scrollTo(0,0);$('main').focus({preventScroll:true});}
+function route(){const id=location.hash.slice(1),next=labs.find(l=>l.id===id);stop();if(!next){lab=null;$('landing').hidden=false;$('experiment').hidden=true;cards();stars();if(id==='labs')$('labs').scrollIntoView();else window.scrollTo(0,0);return;}lab=next;state={...lab.initial};runtime={time:0,angle:0,running:false,done:false};$('landing').hidden=true;$('experiment').hidden=false;$('lab-heading').innerHTML=`<div class="lab-header"><span class="eyebrow">SCIENCE EXPLORER / ${labs.indexOf(lab)+1} OF ${labs.length}</span><h1>${lab.icon} ${lab.name}</h1><p>${lab.desc}</p></div>`;$('mission').textContent=lab.mission;$('explanation').textContent=lab.explanation;$('limit').textContent=lab.limit;$('feedback').textContent='';buildControls();draw();renderQuiz();window.scrollTo(0,0);$('main').focus({preventScroll:true});}
 function buildControls(){const box=$('inputs');box.replaceChildren();for(const f of lab.fields){const wrap=document.createElement('div');wrap.className='field';const label=document.createElement('label');label.htmlFor='control-'+f.key;label.textContent=f.label;let input;if(f.options){input=document.createElement('select');for(const option of f.options){const o=document.createElement('option');o.value=option;o.textContent=option;input.append(o);}}else{input=document.createElement('input');input.type='range';input.min=f.min;input.max=f.max;input.step=f.step;const output=document.createElement('output');output.id='value-'+f.key;output.textContent=state[f.key]+f.unit;label.append(output);}input.id=label.htmlFor;input.value=state[f.key];input.addEventListener('input',()=>{state[f.key]=f.options?input.value:Number(input.value);if(!f.options)$('value-'+f.key).textContent=state[f.key]+f.unit;if(lab.id==='gravity'){stop();runtime={time:0,angle:0,running:false,done:false};actionLabel();} $('feedback').textContent='';draw();});wrap.append(label,input);box.append(wrap);}const a=$('actions');a.replaceChildren();if(['gravity','orbit'].includes(lab.id)){const b=document.createElement('button');b.id='run';b.className='primary';b.onclick=toggle;a.append(b);actionLabel();}}
 function actionLabel(){const b=$('run');if(b)b.textContent=runtime.running?'⏸ Pause':lab.id==='gravity'?(runtime.done?'↺ Drop again':runtime.time?'▶ Resume':'▶ Drop ball'):'▶ Start orbit';}
 function toggle(){if(runtime.running){runtime.running=false;stop();actionLabel();return;}if(runtime.done){runtime.time=0;runtime.done=false;}runtime.running=true;last=0;actionLabel();raf=requestAnimationFrame(tick);}
@@ -38,5 +58,10 @@ case 'magnet':{const m=M.magnet(s.poleA,s.poleB,s.distance),gap=20+s.distance*28
 case 'nature':{const p=M.plant(s.light,s.water),h=30+p.score*1.5,top=255-h;scene(`<circle cx="425" cy="65" r="${18+s.light*.21}" fill="#ffcf55" opacity="${.2+s.light*.008}"/><rect y="266" width="520" height="74" fill="#be956d"/><path d="M260 258V${top}" stroke="#308b54" stroke-width="8" stroke-linecap="round"/><ellipse cx="238" cy="${top+18}" rx="${10+p.score*.19}" ry="12" transform="rotate(28 238 ${top+18})" fill="#48ae65"/><ellipse cx="282" cy="${top+37}" rx="${10+p.score*.19}" ry="12" transform="rotate(-28 282 ${top+37})" fill="#48ae65"/>${p.score>=65?`<circle cx="260" cy="${top}" r="20" fill="#f8a6c8"/><circle cx="260" cy="${top}" r="8" fill="#ffd56a"/>`:''}${Array.from({length:Math.ceil(s.water/20)},(_,i)=>`<path d="M${90+i*25} 180q-12 17 0 21q12-4 0-21" fill="#52a8dc"/>`).join('')}${txt(425,120,'Light: '+s.light+'%','#243c59',14)}${txt(115,235,'Water: '+s.water+'%','#243c59',14)}${txt(260,313,p.condition,'#402e27',19)}`,'#e7f6e5','Plant condition: '+p.condition);read(`${p.condition} · Growth potential: ${p.score}%`);break;}
 default:{const group=[earth,life,engineering].find(g=>g.labs.some(l=>l.id===lab.id));if(group)group.draw(lab.id,s,scene,read,txt);break;}}
 }
-$('check').onclick=()=>{if(!lab)return;const success=lab.win(state,runtime);if(success){saved.add(lab.id);try{localStorage.setItem('curioverse-stars-v1',JSON.stringify([...saved]));}catch{}stars();$('feedback').textContent='⭐ Discovery unlocked! Great experimenting.';}else $('feedback').textContent='Keep exploring! Try changing a control to match the mission.';};
-$('reset').onclick=()=>{if(lab)route();};$('home').onclick=$('back').onclick=()=>location.hash='home';window.addEventListener('hashchange',route);route();
+$('check').onclick=()=>{if(!lab)return;const success=lab.win(state,runtime);if(success){saved.add(lab.id);L.save(storage,L.keys.missions,saved);stars();$('feedback').textContent='⭐ Discovery unlocked! Great experimenting.';}else $('feedback').textContent='Keep exploring! Try changing a control to match the mission.';};
+$('reset').onclick=()=>{if(lab)route();};$('home').onclick=$('back').onclick=()=>location.hash='home';window.addEventListener('hashchange',route);
+for(const id of ['lab-search','lab-category','lab-status'])$(id).addEventListener('input',cards);
+$('clear-progress').onclick=()=>{if(!window.confirm('Clear all discoveries and quizzes on this browser?'))return;saved.clear();quizzes.clear();L.save(storage,L.keys.missions,saved);L.save(storage,L.keys.quizzes,quizzes);stars();cards();};
+$('certificate').onclick=()=>{const p=L.summary(saved,quizzes,ids);if(!p.eligible)return;$('certificate-level').textContent=p.level;$('certificate-summary').textContent=p.complete+' laboratories fully completed · '+p.m+' discoveries · '+p.q+' quizzes';$('print-certificate').hidden=false;try{window.print()}finally{$('print-certificate').hidden=true}};
+window.addEventListener('afterprint',()=>{$('print-certificate').hidden=true});
+route();
