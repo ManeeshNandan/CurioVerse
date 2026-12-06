@@ -33,4 +33,11 @@ function ocean(depth,clarity){
   const k=.015+(.12-.015)*(1-clamp(clarity,0,100)/100);
   return {light:100*Math.exp(-k*depth),pressure:1+depth/10};
 }
-const api={G,fall,orbit,circuit,rgb,magnet,plant,weather,volcano,waterCycle,earthquake,ocean};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CurioModels=api;})(globalThis);
+// Idealized life science and sound models. Not clinical measurements.
+function heart(rate,stroke){return {output:rate*stroke/1000,interval:60/rate};}
+function lungs(rate,volume,deadSpace=150){return {minute:rate*volume/1000,alveolar:rate*Math.max(0,volume-deadSpace)/1000};}
+function ph(value){const p=clamp(value,0,14);return {concentration:10**(-p),kind:p<7?'Acidic':p>7?'Basic':'Neutral'};}
+function sound(frequency,amplitude,medium){const speed={Air:343,Water:1480,Steel:5960}[medium];return {speed,wavelength:speed/frequency,relativeIntensity:(amplitude/100)**2};}
+function digestion(progress){const stages=['Mouth','Esophagus','Stomach','Small intestine','Large intestine'];const i=clamp(Math.floor(progress),0,4);return {stage:stages[i],index:i};}
+function butterfly(progress){const stages=['Egg','Caterpillar','Chrysalis','Adult butterfly'];const i=clamp(Math.floor(progress),0,3);return {stage:stages[i],index:i};}
+const api={G,fall,orbit,circuit,rgb,magnet,plant,weather,volcano,waterCycle,earthquake,ocean,heart,lungs,ph,sound,digestion,butterfly};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CurioModels=api;})(globalThis);

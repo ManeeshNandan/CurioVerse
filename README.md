@@ -2,7 +2,7 @@
 
 **Make curiosity a superpower.** A free, open-source browser science playground for young explorers (suggested ages 7–12). Change a variable, observe the result, and unlock a discovery star.
 
-**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.2.0
+**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.3.0
 
 ## Explore the labs
 
@@ -19,8 +19,14 @@
 | 💧 Water Cycle | Change sunshine, cooling and model days | Conservation of water |
 | 🌍 Earthquake | Change magnitude and station distance | P/S wave arrival and energy |
 | 🌊 Ocean | Change depth and clarity | Light attenuation and pressure |
+| 🫀 Heart | Adjust model rate and stroke volume | Cardiac output |
+| 🫁 Breathing | Adjust model rate and breath volume | Ventilation and dead space |
+| 🧪 Chemistry | Explore virtual pH values | Acidity and alkalinity |
+| 🎵 Sound | Change frequency, amplitude and medium | Wavelength and wave speed |
+| 🍎 Digestion | Follow food through five organs | Digestive sequence |
+| 🦋 Butterfly | Explore four life cycle stages | Metamorphosis |
 
-Eleven discovery missions, responsive layouts, native keyboard-accessible controls, reset buttons, plain-language explanations, local discovery progress, and no external services. All experiments are simplified educational models, not laboratory-grade simulations. No account, analytics, advertising, cookies, backend or database. Only completed lab identifiers are saved in localStorage when available; progress stays in the browser and can be cleared in browser site settings. The hosting provider may process standard connection information.
+Seventeen discovery missions, responsive layouts, native keyboard-accessible controls, reset buttons, plain-language explanations, local discovery progress, and no external services. All experiments are simplified educational models, not laboratory-grade simulations. No account, analytics, advertising, cookies, backend or database. Only completed lab identifiers are saved in localStorage when available; progress stays in the browser and can be cleared in browser site settings. The hosting provider may process standard connection information.
 
 ## Run locally
 
@@ -47,6 +53,8 @@ Visit http://localhost:8000. There are no package installations or build steps.
 - `app.js` — lab controls, SVG visualizations, routing and missions
 - `models.js` — independent calculation models
 - `earth-labs.js` — Earth science experiments and SVG scenes
+- `life-labs.js` — life science, chemistry and sound experiments
+- `tests/labs.test.cjs` — mission reachability and scene smoke tests for the Earth and life science modules
 - `tests/models.test.cjs` — Node.js built-in unit tests
 
 ```sh
@@ -58,11 +66,11 @@ Node.js 22+ recommended for development. The website itself needs no Node.js. Th
 
 ## Educational notes
 
-Gravity excludes air resistance; orbits are circular and time-compressed; the circuit uses ideal resistance; colors are screen RGB; magnet strength is a qualitative proxy rather than a calibrated magnetic force model; plants use a simplified resource-limitation score. Earth science labs use an approximate dew point, qualitative volcano index, closed water budget, constant seismic wave speeds and simplified ocean attenuation/pressure. They are not hazard, weather, or diving forecasts. All lab pages explain their limitations.
+Gravity excludes air resistance; orbits are circular and time-compressed; the circuit uses ideal resistance; colors are screen RGB; magnet strength is a qualitative proxy rather than a calibrated magnetic force model; plants use a simplified resource-limitation score. Earth science labs use an approximate dew point, qualitative volcano index, closed water budget, constant seismic wave speeds and simplified ocean attenuation/pressure. They are not hazard, weather, or diving forecasts. Life science models use fictional heart and lung inputs, idealized pH, representative sound speeds, and ordered life-cycle/digestive stages. No medical assessment, actual chemical mixing or audio output. All lab pages explain their limitations.
 
 ## Roadmap
 
-Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Human body, sound and chemistry labs are next. These are not included in v0.2.0.
+Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Rocket builder and physics playground are next; they are not included in v0.3.0.
 
 ## License
 
