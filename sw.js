@@ -1,6 +1,6 @@
 'use strict';
 // Cache only the versioned, same-origin application shell. Never intercept other sites.
-const VERSION='1.0.0-rc.1',PREFIX='curioverse-shell-'+encodeURIComponent(self.registration.scope)+'-',CACHE=PREFIX+VERSION;
+const VERSION='1.0.0-rc.2',PREFIX='curioverse-shell-'+encodeURIComponent(self.registration.scope)+'-',CACHE=PREFIX+VERSION;
 const FILES=['index.html','style.css','models.js','earth-labs.js','life-labs.js','engineering-labs.js','learning.js','languages.js','backup.js','classroom.js','quiz-locales.js','app.js','pwa.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 const root=new URL(self.registration.scope);
 const shell=new URL('index.html',root).href;

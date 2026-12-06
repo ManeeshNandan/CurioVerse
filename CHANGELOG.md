@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.2
+
+- Recorded RC1's successful three-engine CI and Pages deployment.
+- Read current saved progress before adding missions, quizzes or importing backups; refresh other open tabs on storage changes, including reset. Exactly simultaneous localStorage writes remain non-transactional.
+- Added five progress synchronization tests and full browser completion coverage for all 24 missions, 48 questions, final achievement and sequential two-tab reset/updates.
+- Updated release version and qualification checklist; no new labs or stable tag.
+
 ## 1.0.0-rc.1
 
 - Feature-frozen release candidate; no new science labs.

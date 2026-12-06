@@ -69,7 +69,7 @@ function renderQuiz(){
  const q=L.questions[lab.id],local=Q.quiz(lab.id,prefs.language),lang=local?prefs.language:'en';$('quiz-question').textContent=local?local.question:q[1];$('quiz-question').lang=lang;$('quiz-options').lang=lang;$('quiz-feedback').lang=lang;$('quiz-feedback').textContent=quizzes.has(lab.id)?'✓ '+Q.label('completed',lang):'';
  $('quiz-options').replaceChildren(...(local?local.answers:q[2]).map((answer,i)=>{
   const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=answer;
-  b.onclick=()=>{const correct=L.check(lab.id,i);if(correct){quizzes.add(lab.id);L.save(storage,L.keys.quizzes,quizzes);stars();}
+  b.onclick=()=>{const correct=L.check(lab.id,i);if(correct){quizzes=L.addProgress(storage,L.keys.quizzes,quizzes,[lab.id],ids).next;stars();}
    for(const other of $('quiz-options').children)other.removeAttribute('data-result');b.dataset.result=correct?'correct':'retry';
    $('quiz-feedback').textContent=correct?'✓ '+Q.label('correct',lang)+' '+(local?I.lesson(lab.id,lang)[1]:q[4]):Q.label('retry',lang);
   };return b;
@@ -97,7 +97,7 @@ case 'magnet':{const m=M.magnet(s.poleA,s.poleB,s.distance),gap=20+s.distance*28
 case 'nature':{const p=M.plant(s.light,s.water),h=30+p.score*1.5,top=255-h;scene(`<circle cx="425" cy="65" r="${18+s.light*.21}" fill="#ffcf55" opacity="${.2+s.light*.008}"/><rect y="266" width="520" height="74" fill="#be956d"/><path d="M260 258V${top}" stroke="#308b54" stroke-width="8" stroke-linecap="round"/><ellipse cx="238" cy="${top+18}" rx="${10+p.score*.19}" ry="12" transform="rotate(28 238 ${top+18})" fill="#48ae65"/><ellipse cx="282" cy="${top+37}" rx="${10+p.score*.19}" ry="12" transform="rotate(-28 282 ${top+37})" fill="#48ae65"/>${p.score>=65?`<circle cx="260" cy="${top}" r="20" fill="#f8a6c8"/><circle cx="260" cy="${top}" r="8" fill="#ffd56a"/>`:''}${Array.from({length:Math.ceil(s.water/20)},(_,i)=>`<path d="M${90+i*25} 180q-12 17 0 21q12-4 0-21" fill="#52a8dc"/>`).join('')}${txt(425,120,'Light: '+s.light+'%','#243c59',14)}${txt(115,235,'Water: '+s.water+'%','#243c59',14)}${txt(260,313,p.condition,'#402e27',19)}`,'#e7f6e5','Plant condition: '+p.condition);read(`${p.condition} · Growth potential: ${p.score}%`);break;}
 default:{const group=[earth,life,engineering].find(g=>g.labs.some(l=>l.id===lab.id));if(group)group.draw(lab.id,s,scene,read,txt,runtime);break;}}
 }
-$('check').onclick=()=>{if(!lab)return;const success=lab.win(state,runtime);if(success){saved.add(lab.id);L.save(storage,L.keys.missions,saved);stars();$('feedback').textContent='⭐ Discovery unlocked! Great experimenting.';}else $('feedback').textContent='Keep exploring! Try changing a control to match the mission.';};
+$('check').onclick=()=>{if(!lab)return;const success=lab.win(state,runtime);if(success){saved=L.addProgress(storage,L.keys.missions,saved,[lab.id],ids).next;stars();$('feedback').textContent='⭐ Discovery unlocked! Great experimenting.';}else $('feedback').textContent='Keep exploring! Try changing a control to match the mission.';};
 $('reset').onclick=()=>{if(lab)route();};$('home').onclick=$('back').onclick=()=>location.hash='home';window.addEventListener('hashchange',route);
 for(const id of ['lab-search','lab-category','lab-status'])$(id).addEventListener('input',cards);
 $('clear-progress').onclick=()=>{if(!window.confirm('Clear all discoveries and quizzes on this browser?'))return;saved.clear();quizzes.clear();L.save(storage,L.keys.missions,saved);L.save(storage,L.keys.quizzes,quizzes);stars();cards();};
@@ -120,8 +120,8 @@ $('backup-file').onchange=async()=>{
   if(file.size>B.maxBytes)throw Error('Backup is too large.');
   const data=B.decode(await file.text(),ids);
   if(!window.confirm('Merge these discoveries and quizzes with your current progress and restore the backup preferences?'))return;
-  saved=B.merge(saved,data.missions);quizzes=B.merge(quizzes,data.quizzes);prefs=data.preferences;
-  const a=L.save(storage,L.keys.missions,saved),b=L.save(storage,L.keys.quizzes,quizzes);let c=false;try{storage.setItem(prefsKey,JSON.stringify(prefs));c=true}catch{}
+  const m=L.addProgress(storage,L.keys.missions,saved,data.missions,ids),q=L.addProgress(storage,L.keys.quizzes,quizzes,data.quizzes,ids);saved=m.next;quizzes=q.next;prefs=data.preferences;
+  const a=m.persisted,b=q.persisted;let c=false;try{storage.setItem(prefsKey,JSON.stringify(prefs));c=true}catch{}
   stopSpeech();applyPrefs();stars();cards();if(!$('classroom').hidden)renderClassroom();$('backup-status').textContent=a&&b&&c?'Backup imported. Existing discoveries were preserved.':'Backup imported for this session; browser storage is unavailable.';
  }catch(e){$('backup-status').textContent=e instanceof Error?e.message:'Unable to import backup.'}
 };
@@ -155,4 +155,10 @@ $('teacher-lab').onchange=renderPlan;$('glossary-search').oninput=renderGlossary
 $('print-worksheet').onclick=()=>printResource(false);$('print-teacher').onclick=()=>printResource(true);
 window.addEventListener('afterprint',finishClassroomPrint);
 $('skip-main').onclick=e=>{e.preventDefault();$('main').focus();};
+window.addEventListener('storage',e=>{
+ if(e.storageArea!==storage||![null,L.keys.missions,L.keys.quizzes].includes(e.key))return;
+ saved=L.refresh(storage,L.keys.missions,saved,ids);quizzes=L.refresh(storage,L.keys.quizzes,quizzes,ids);
+ stars();if(!lab){if(!$('classroom').hidden)renderClassroom();else cards();}
+});
+
 applyPrefs();route();

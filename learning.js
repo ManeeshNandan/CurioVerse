@@ -33,6 +33,16 @@ function clean(raw,valid){
 }
 function load(storage,key,valid){try{return clean(storage.getItem(key),valid)}catch{return new Set()}}
 function save(storage,key,set){try{storage.setItem(key,JSON.stringify([...set]));return true}catch{return false}}
+function refresh(storage,key,current,ids){
+ try{return clean(storage.getItem(key),ids)}catch{return new Set(current)}
+}
+function addProgress(storage,key,current,additions,ids){
+ const next=refresh(storage,key,current,ids),valid=new Set(ids);
+ for(const id of additions)if(valid.has(id))next.add(id);
+ const persisted=save(storage,key,next);
+ if(!persisted)for(const id of current)if(valid.has(id))next.add(id);
+ return {next,persisted};
+}
 function summary(missions,quizzes,ids){
  const m=ids.filter(id=>missions.has(id)).length,q=ids.filter(id=>quizzes.has(id)).length,complete=ids.filter(id=>missions.has(id)&&quizzes.has(id)).length;
  const points=m+q,max=ids.length*2,ratio=max?points/max:0;
@@ -49,6 +59,6 @@ function filter(labs,query,category,status,missions,quizzes){
  return labs.filter(l=>{const q=questions[l.id],done=missions.has(l.id)&&quizzes.has(l.id);return (!term||(l.name+' '+l.desc).toLowerCase().includes(term))&&(category==='all'||q?.[0]===category)&&(status==='all'||(status==='complete'?done:!done))});
 }
 function check(id,index){return Number.isInteger(index)&&questions[id]?.[3]===index}
-const api={questions,categories,keys,clean,load,save,summary,filter,check};
+const api={questions,categories,keys,clean,load,save,refresh,addProgress,summary,filter,check};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CurioLearning=api;
 })(globalThis);

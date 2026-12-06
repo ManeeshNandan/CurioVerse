@@ -7,6 +7,33 @@ const server=http.createServer((req,res)=>{if(originUnavailable){res.writeHead(5
  assert.ok(['chromium','firefox','webkit'].includes(engine));browser=await engines[engine].launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url);await page.waitForFunction(()=>document.querySelectorAll('.lab-card').length===24);
  const ids=await page.locator('.lab-card').evaluateAll(nodes=>nodes.map(n=>n.dataset.lab));
+ // Independent full-completion context, using the real DOM controls rather than direct application state.
+ const mastery=await browser.newContext({viewport:{width:390,height:844}}),learner=await mastery.newPage(),masteryErrors=[];
+ learner.on('pageerror',e=>masteryErrors.push(e.message));
+ const wins={"gravity":{"world":"Moon","height":5},"orbit":{"radius":1,"mass":2},"circuit":{"voltage":6,"resistance":10,"closed":"Closed"},"light":{"green":100},"magnet":{"poleB":"S","distance":1},"nature":{"light":65,"water":65},"volcano":{"gas":100,"viscosity":100},"weather":{"cooling":25},"water":{"sun":100,"cooling":100,"days":10},"quake":{"distance":300},"ocean":{"depth":100,"clarity":0},"heart":{"rate":100,"stroke":60},"lungs":{"rate":20,"volume":450},"chemistry":{"value":7},"sound":{"frequency":1000,"medium":"Water"},"digestion":{"progress":3},"butterfly":{"progress":2},"rocket":{"mass":50,"fuel":0,"thrust":1000},"projectile":{"speed":20,"angle":45},"gears":{"driver":20,"driven":10},"pendulum":{"length":3},"bridge":{"load":200,"position":50},"balance":{"rd":2},"collision":{"m1":2,"m2":2,"bounce":100}},L=require('../learning.js'),C=require('../classroom.js');
+ async function setControl(p,key,value){const field=p.locator('#control-'+key);if(typeof value==='string')await field.selectOption(value);else await field.evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}))},value);}
+ try{
+  await learner.goto(url);await learner.locator('.lab-card').first().waitFor();
+  assert.deepEqual(Object.keys(wins).sort(),[...ids].sort());
+  for(const id of ids){
+   await learner.goto(url+'#'+id);await learner.locator('#scene svg').waitFor();
+   await learner.locator('#check').click();assert.match(await learner.locator('#feedback').innerText(),/Keep exploring/);
+   for(const [key,value] of Object.entries(wins[id]))await setControl(learner,key,value);
+   if(id==='gravity'){await learner.locator('#run').click();await learner.waitForFunction(()=>document.querySelector('#run')?.textContent.includes('Drop again'),{},{timeout:15000});}
+   await learner.locator('#check').click();assert.match(await learner.locator('#feedback').innerText(),/unlocked/,id);
+   await learner.locator('#quiz-options button').nth(L.questions[id][3]).click();assert.match(await learner.locator('#quiz-feedback').innerText(),/✓/,id);
+   await learner.locator('#extra-options button').nth(C.question(id)[2]).click();assert.match(await learner.locator('#extra-feedback').innerText(),/✓/,id);
+  }
+  await learner.goto(url+'#home');await learner.locator('#progress-title').waitFor();assert.equal(await learner.locator('#progress-title').innerText(),'Curiosity Champion');assert.equal(await learner.locator('#progress-bar').getAttribute('value'),'48');assert.equal(await learner.locator('#certificate').isEnabled(),true);
+  // Cross-tab sync and reset with a stale tab open.
+  const second=await mastery.newPage();await second.goto(url);await second.locator('.lab-card').first().waitFor();assert.match(await second.locator('#stars').innerText(),/24 \/ 24/);
+  learner.once('dialog',d=>d.accept());await learner.locator('#clear-progress').click();await second.waitForFunction(()=>document.querySelector('#stars').textContent.includes('0 / 24'));
+  await second.goto(url+'#light');await second.locator('#scene svg').waitFor();await setControl(second,'green',100);await second.locator('#check').click();
+  await learner.waitForFunction(()=>document.querySelector('#stars').textContent.includes('1 / 24'));
+  await learner.goto(url+'#chemistry');await learner.locator('#scene svg').waitFor();await setControl(learner,'value',7);await learner.locator('#check').click();await second.waitForFunction(()=>document.querySelector('#stars').textContent.includes('2 / 24'));
+  assert.deepEqual(masteryErrors,[]);
+ }finally{await mastery.close()}
+
  for(const id of ids){await page.goto(url+'#'+id);await page.waitForFunction(()=>!document.querySelector('#experiment').hidden&&document.querySelector('#scene svg'));assert.equal(await page.locator('#quiz-options button').count(),3);assert.equal(await page.locator('#extra-options button').count(),3);assert.ok(await page.locator('#readout').innerText());const slider=page.locator('#inputs input[type=range]').first();if(await slider.count()){await slider.evaluate(el=>{el.value=el.max;el.dispatchEvent(new Event('input',{bubbles:true}))});assert.doesNotMatch(await page.locator('#readout').innerText(),/NaN|undefined|Infinity/)}await page.locator('#reset').click();await page.locator('#back').click();await page.waitForFunction(()=>!document.querySelector('#landing').hidden);}
  await page.goto(url+'#light');await page.locator('#control-green').evaluate(el=>{el.value=100;el.dispatchEvent(new Event('input',{bubbles:true}))});await page.locator('#check').click();assert.match(await page.locator('#feedback').innerText(),/unlocked/);await page.locator('#quiz-options button').first().click();await page.locator('#learning-language').selectOption('ml');assert.equal(await page.locator('#localized-lesson').getAttribute('lang'),'ml');assert.equal(await page.locator('#quiz-question').getAttribute('lang'),'ml');assert.match(await page.locator('#quiz-question').innerText(),/[\u0D00-\u0D7F]/);await page.locator('#quiz-options button').first().click();assert.match(await page.locator('#quiz-feedback').innerText(),/ശരിയാണ്/);await page.locator('#dark-mode').check();await page.locator('#reading-mode').check();await page.locator('#focus-mode').click();assert.equal(await page.locator('#focus-mode').getAttribute('aria-pressed'),'true');await page.locator('#focus-mode').click();
  await page.locator('#back').click();await page.locator('#lab-search').fill('light');assert.ok(await page.locator('.lab-card').count()<24);await page.locator('#lab-search').fill('');

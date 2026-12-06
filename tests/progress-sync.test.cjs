@@ -1,0 +1,8 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),L=require('../learning.js');
+const ids=['gravity','light','orbit'],key=L.keys.missions;
+function store(){const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}}
+test('sequential writes from stale tabs preserve the latest persisted achievements',()=>{const s=store(),a=new Set(),b=new Set();assert.equal(L.addProgress(s,key,a,['gravity'],ids).persisted,true);assert.deepEqual([...L.addProgress(s,key,b,['light'],ids).next],['gravity','light']);assert.deepEqual([...L.refresh(s,key,a,ids)],['gravity','light'])});
+test('a reset in another tab is not resurrected by a later stale write',()=>{const s=store(),old=L.addProgress(s,key,new Set(),['gravity'],ids).next;L.save(s,key,new Set());assert.deepEqual([...L.addProgress(s,key,old,['orbit'],ids).next],['orbit'])});
+test('unknown additions are ignored and duplicate progress is idempotent',()=>{const s=store();assert.deepEqual([...L.addProgress(s,key,new Set(),['gravity','unknown','gravity'],ids).next],['gravity'])});
+test('unavailable or unwritable storage preserves session progress',()=>{const current=new Set(['gravity']);for(const s of [undefined,{getItem:()=>null,setItem:()=>{throw Error('quota')}}]){const x=L.addProgress(s,key,current,['light'],ids);assert.equal(x.persisted,false);assert.deepEqual([...x.next].sort(),['gravity','light'])}});
+test('mission and quiz keys remain independent',()=>{const s=store();L.addProgress(s,key,new Set(),['gravity'],ids);L.addProgress(s,L.keys.quizzes,new Set(),['light'],ids);assert.deepEqual([...L.load(s,key,ids)],['gravity']);assert.deepEqual([...L.load(s,L.keys.quizzes,ids)],['light'])});

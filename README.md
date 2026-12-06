@@ -2,7 +2,7 @@
 
 **Make curiosity a superpower.** A free, open-source browser science playground for young explorers (suggested ages 7–12). Change a variable, observe the result, and unlock a discovery star.
 
-**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v1.0.0-rc.1
+**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v1.0.0-rc.2
 
 ## Explore the labs
 
@@ -106,9 +106,9 @@ Gravity excludes air resistance; orbits are circular and time-compressed; the ci
 
 ## Release qualification
 
-**Release candidate:** this build is feature-frozen for qualification, not a claim of stable certification. The v0.9.0 test run passed Node, Chromium and Firefox but failed WebKit's emulated offline reload. RC1 tests unavailable-origin navigation on all three engines, with an additional emulated network-offline reload on Chromium and Firefox. The WebKit test does not establish physical Safari airplane-mode compatibility.
+**Release candidate:** this build is feature-frozen for qualification, not a claim of stable certification. The v0.9.0 test run passed Node, Chromium and Firefox but failed WebKit's emulated offline reload. RC1 passed all four CI jobs and Pages deployment. RC2 retains unavailable-origin navigation on all three engines, with an additional emulated network-offline reload on Chromium and Firefox. The WebKit test does not establish physical Safari airplane-mode compatibility.
 
-See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Automated checks do not replace educator review or real-device accessibility and installation testing.
+RC2 expands browser checks to complete every mission and both quiz sets, unlock the final level, and verify sequential cross-tab progress and reset. Tabs synchronize via browser storage events and read the latest saved state before adding achievements. LocalStorage is not transactional: exactly simultaneous writes are not guaranteed conflict-free. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Automated checks do not replace educator review or real-device accessibility and installation testing.
 
 ## Roadmap
 
