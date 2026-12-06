@@ -2,7 +2,7 @@
 
 **Make curiosity a superpower.** A free, open-source browser science playground for young explorers (suggested ages 7–12). Change a variable, observe the result, and unlock a discovery star.
 
-**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.8.0
+**[Play CurioVerse online](https://maneeshnandan.github.io/CurioVerse/)** · v0.9.0
 
 ## Explore the labs
 
@@ -41,7 +41,7 @@ Each of the 24 labs now has one knowledge-check quiz with explanatory feedback. 
 
 ## Language and accessibility
 
-All 24 labs include concise companion explanations and translated titles in Malayalam, Tamil and Hindi (72 localized lesson summaries), in addition to the original English lessons. Search includes localized titles and summaries. The language selector, narration controls and fallback notices are translated. The main interface, full explanations, numerical readouts, missions, quizzes and certificates remain in English. Translations are initial drafts awaiting human educator/native-speaker review.
+All 24 labs include concise companion explanations and translated titles in Malayalam, Tamil and Hindi (72 localized lesson summaries), in addition to the original English lessons. Search includes localized titles and summaries. The language selector, narration controls and fallback notices are translated. All 24 core quizzes and selected learner navigation labels are also localized in Malayalam, Tamil and Hindi. Remaining interface text, controls, full explanations, numerical readouts, missions, optional practice questions, classroom resources and certificates remain in English. Translations are initial drafts awaiting human educator/native-speaker review.
 
 Read-aloud uses the browser's Speech Synthesis API only when it exposes a matching on-device voice (`localService` true). No remote voice is selected; narration is disabled if no matching voice is available. Voice availability varies by browser and device. Reading mode enlarges educational text; dark mode changes surrounding UI while retaining science scene palettes. Preferences are stored locally, with no account.
 
@@ -53,7 +53,7 @@ Export anonymous mission/quiz IDs and language/theme/reading preferences as JSON
 
 ## Classroom resources
 
-Open **Teacher & classroom resources** from the home page, or use the `#classroom` link. All 24 labs have a specific learning objective, guided experiment, discussion prompts, printable student worksheet and separate teacher guide with answers. Five suggested learning paths cover all labs, and a searchable 30-term glossary links to relevant experiments. Every lab has an optional second practice question (48 questions total); the original 48-point achievement system is unchanged. Suggested ages and durations are flexible estimates, not formal curriculum alignment. Classroom materials and additional questions are in English and await educator review. No student names or classroom records are collected. All resources are included in the offline application shell.
+Open **Teacher & classroom resources** from the home page, or use the `#classroom` link. All 24 labs have a specific learning objective, guided experiment, discussion prompts, printable student worksheet and separate teacher guide with answers. Five suggested learning paths cover all labs, and a searchable 30-term glossary links to relevant experiments. Every lab has an optional second practice question (48 questions total); the original 48-point achievement system is unchanged. Suggested ages and durations are flexible estimates, not formal curriculum alignment. Classroom materials and optional additional questions are in English and await educator review. No student names or classroom records are collected. All resources are included in the offline application shell.
 
 ## Run locally
 
@@ -98,15 +98,19 @@ node --test tests/*.test.cjs
 node --check app.js
 ```
 
-Node.js 22+ recommended for development. The website itself needs no Node.js. The GitHub Actions workflow runs syntax, unit and Chromium browser checks on pushes and pull requests. To reproduce browser checks, install the pinned development-only Playwright version with `npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1`, then `npx playwright install chromium` and `node tests/browser.cjs`. No browser-test dependency ships in the application.
+Node.js 22+ recommended for development. The website itself needs no Node.js. The GitHub Actions workflow runs syntax, unit and Chromium/Firefox/WebKit browser checks on pushes and pull requests. To reproduce browser checks, install the pinned development-only Playwright version with `npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1`, then `npx playwright install chromium firefox webkit` and `node tests/browser.cjs chromium` (or `firefox` / `webkit`). No browser-test dependency ships in the application.
 
 ## Educational notes
 
 Gravity excludes air resistance; orbits are circular and time-compressed; the circuit uses ideal resistance; colors are screen RGB; magnet strength is a qualitative proxy rather than a calibrated magnetic force model; plants use a simplified resource-limitation score. Earth science labs use an approximate dew point, qualitative volcano index, closed water budget, constant seismic wave speeds and simplified ocean attenuation/pressure. They are not hazard, weather, or diving forecasts. Life science models use fictional heart and lung inputs, idealized pH, representative sound speeds, and ordered life-cycle/digestive stages. No medical assessment, actual chemical mixing or audio output. Engineering models use ideal instantaneous forces, drag-free ball trajectories, ideal gears, small-angle pendulums, simple beam reactions, mass-distance moments and isolated one-dimensional collisions. They are not physical rocket, bridge or safety design tools. All lab pages explain their limitations.
 
+## Release qualification
+
+See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Automated checks do not replace educator review or real-device accessibility and installation testing.
+
 ## Roadmap
 
-Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Full interface/quiz localization, educator and translation review, and cross-browser device qualification remain planned.
+Additional labs, teacher lesson plans, multilingual narration and installable offline web app support. Remaining interface and practice-question localization, educator and translation review, and physical-device qualification remain planned.
 
 ## License
 

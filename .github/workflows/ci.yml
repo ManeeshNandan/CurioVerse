@@ -10,16 +10,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.js && node --check models.js && node --check earth-labs.js && node --check life-labs.js && node --check engineering-labs.js && node --check learning.js && node --check languages.js && node --check backup.js && node --check pwa.js && node --check sw.js && node --check classroom.js
+      - run: node --check app.js && node --check models.js && node --check earth-labs.js && node --check life-labs.js && node --check engineering-labs.js && node --check learning.js && node --check languages.js && node --check backup.js && node --check pwa.js && node --check sw.js && node --check classroom.js && node --check quiz-locales.js
       - run: node --test tests/*.test.cjs
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save --ignore-scripts --no-package-lock playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/browser.cjs
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node tests/browser.cjs ${{ matrix.engine }}

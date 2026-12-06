@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+
+- Localized all 24 core quizzes in Malayalam, Tamil and Hindi with selected learner navigation labels and companion feedback.
+- Added controllable pendulum motion and keyboard skip-link routing improvements.
+- Scoped offline caches to the repository and added controlled-tab reload on updates.
+- Added three localization tests, three-engine browser matrix and release checklist.
+
 ## 0.8.0
 
 - Added 24 lab-specific lesson plans, printable student worksheets and teacher guides, five guided learning paths and a searchable 30-term glossary.
