@@ -40,4 +40,28 @@ function ph(value){const p=clamp(value,0,14);return {concentration:10**(-p),kind
 function sound(frequency,amplitude,medium){const speed={Air:343,Water:1480,Steel:5960}[medium];return {speed,wavelength:speed/frequency,relativeIntensity:(amplitude/100)**2};}
 function digestion(progress){const stages=['Mouth','Esophagus','Stomach','Small intestine','Large intestine'];const i=clamp(Math.floor(progress),0,4);return {stage:stages[i],index:i};}
 function butterfly(progress){const stages=['Egg','Caterpillar','Chrysalis','Adult butterfly'];const i=clamp(Math.floor(progress),0,3);return {stage:stages[i],index:i};}
-const api={G,fall,orbit,circuit,rgb,magnet,plant,weather,volcano,waterCycle,earthquake,ocean,heart,lungs,ph,sound,digestion,butterfly};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CurioModels=api;})(globalThis);
+// Idealized mechanics; units are SI unless explicitly noted.
+function rocket(mass,thrust,fuel){
+ const total=mass+fuel,weight=total*G.Earth;
+ return {total,weight,ratio:thrust/weight,acceleration:(thrust-weight)/total,lifts:thrust>weight};
+}
+function projectile(speed,angle,gravity=G.Earth){
+ const theta=angle*Math.PI/180,vx=speed*Math.cos(theta),vy=speed*Math.sin(theta),time=2*vy/gravity;
+ return {vx,vy,time,range:vx*time,height:vy**2/(2*gravity)};
+}
+function gears(driver,driven,rpm){return {ratio:driver/driven,output:rpm*driver/driven,torqueRatio:driven/driver};}
+function pendulum(length,gravity=G.Earth){return {period:2*Math.PI*Math.sqrt(length/gravity)};}
+function bridge(span,load,position){
+ const x=span*position/100,left=load*(span-x)/span,right=load*x/span;
+ return {left,right,moment:left*x};
+}
+function balance(leftMass,leftDistance,rightMass,rightDistance){
+ const left=leftMass*leftDistance,right=rightMass*rightDistance,difference=left-right;
+ return {left,right,difference,balanced:Math.abs(difference)<1e-9};
+}
+function collision(m1,m2,u1,u2,e){
+ const v1=(m1*u1+m2*u2-m2*e*(u1-u2))/(m1+m2),v2=(m1*u1+m2*u2+m1*e*(u1-u2))/(m1+m2);
+ const before=.5*(m1*u1*u1+m2*u2*u2),after=.5*(m1*v1*v1+m2*v2*v2);
+ return {v1,v2,before,after,momentum:m1*u1+m2*u2,finalMomentum:m1*v1+m2*v2};
+}
+const api={G,fall,orbit,circuit,rgb,magnet,plant,weather,volcano,waterCycle,earthquake,ocean,heart,lungs,ph,sound,digestion,butterfly,rocket,projectile,gears,pendulum,bridge,balance,collision};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CurioModels=api;})(globalThis);

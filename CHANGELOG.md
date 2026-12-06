@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Added seven engineering labs: virtual rocket, ball flight, gears, pendulum, bridge, balance and collisions.
+- Added seven model tests and seven mission/scene checks; preserved achievement identifiers.
+- Updated navigation, documentation and CI. All seven new scenes update with controls and are not time-stepped animations.
+
 ## 0.3.0
 
 - Added six labs: heart, breathing, chemistry, sound, digestion and butterfly life cycle.

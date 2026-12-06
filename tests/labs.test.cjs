@@ -1,9 +1,9 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');
 const M=require('../models.js');
-require('../earth-labs.js');require('../life-labs.js');
+require('../earth-labs.js');require('../life-labs.js');require('../engineering-labs.js');
 const slider=(key,label,min,max,step,unit='')=>({key,label,min,max,step,unit});
 const choice=(key,label,options)=>({key,label,options});
-const packages=[globalThis.CurioEarth(M,slider,choice),globalThis.CurioLife(M,slider,choice)];
+const packages=[globalThis.CurioEarth(M,slider,choice),globalThis.CurioLife(M,slider,choice),globalThis.CurioEngineering(M,slider,choice)];
 const ids=new Set();
 const txt=(x,y,t)=>'<text>'+t+'</text>';
 for(const pkg of packages)for(const lab of pkg.labs){

@@ -18,3 +18,11 @@ test('pH classification and logarithmic activity',()=>{assert.equal(m.ph(7).kind
 test('sound wavelength and relative intensity',()=>{assert.equal(m.sound(740,50,'Water').wavelength,2);assert.equal(m.sound(500,50,'Air').relativeIntensity,.25);assert.ok(m.sound(1000,50,'Water').wavelength<2);assert.equal(m.sound(500,0,'Air').relativeIntensity,0)});
 test('digestive organ sequence',()=>{assert.equal(m.digestion(0).stage,'Mouth');assert.equal(m.digestion(3).stage,'Small intestine');assert.equal(m.digestion(4).stage,'Large intestine')});
 test('butterfly life cycle sequence',()=>{assert.deepEqual([0,1,2,3].map(i=>m.butterfly(i).stage),['Egg','Caterpillar','Chrysalis','Adult butterfly'])});
+
+test('rocket ideal instantaneous force balance',()=>{assert.equal(m.rocket(100,981,0).lifts,false);assert.ok(m.rocket(100,2000,0).acceleration>5);assert.ok(m.rocket(100,2000,100).acceleration<m.rocket(100,2000,0).acceleration)});
+test('ball trajectory range and height',()=>{const p=m.projectile(10,45);assert.ok(Math.abs(p.range-100/9.81)<1e-9);assert.ok(m.projectile(10,45,m.G.Moon).range>p.range);assert.ok(p.height>0)});
+test('gear speed ratio and ideal torque ratio',()=>{assert.deepEqual(m.gears(20,10,60),{ratio:2,output:120,torqueRatio:.5})});
+test('small angle pendulum length and gravity',()=>{assert.ok(Math.abs(m.pendulum(4).period/m.pendulum(1).period-2)<1e-9);assert.ok(m.pendulum(1,m.G.Moon).period>m.pendulum(1).period)});
+test('bridge reactions conserve force and centered load shares equally',()=>{assert.deepEqual(m.bridge(10,200,50),{left:100,right:100,moment:500});for(let x=0;x<=100;x+=5){const r=m.bridge(12,350,x);assert.ok(Math.abs(r.left+r.right-350)<1e-9)}assert.equal(m.bridge(10,200,0).right,0)});
+test('balance compares moments rather than masses alone',()=>{assert.equal(m.balance(2,1,1,2).balanced,true);assert.equal(m.balance(2,2,1,2).balanced,false)});
+test('collision conserves momentum and does not gain kinetic energy',()=>{for(let a=1;a<=5;a++)for(let b=1;b<=5;b++)for(let e=0;e<=10;e++){const c=m.collision(a,b,4,0,e/10);assert.ok(Math.abs(c.momentum-c.finalMomentum)<1e-9);assert.ok(c.after<=c.before+1e-9)}const c=m.collision(2,2,4,0,1);assert.equal(c.v1,0);assert.equal(c.v2,4)});
