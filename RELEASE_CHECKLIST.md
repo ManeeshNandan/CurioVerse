@@ -12,7 +12,11 @@ Commit `7b9df7957ca04017aecd7cfe151ad3c2d9ad7d49` (RC1), [CI run 47627668816](ht
 
 Commit `62f80d740acac8575ee9b1e346cac45cfcb7d1fa`, [CI run 47627927779](https://github.com/ManeeshNandan/CurioVerse/actions/runs/47627927779): browser (chromium): success; browser (webkit): success; browser (firefox): success; test: success. [Pages run 47627926527](https://github.com/ManeeshNandan/CurioVerse/actions/runs/47627926527) succeeded. Check the linked exact-commit run for the final result.
 
-## RC3 and stable gates
+## RC3 qualification evidence
+
+Commit `01f0ce3d7759eba2b698bae8fe80ea2b68f576ce`, [CI run 47628398315](https://github.com/ManeeshNandan/CurioVerse/actions/runs/47628398315): unit and asset integrity checks passed; all three browser jobs failed the service-worker update regression. Chromium and WebKit logs show the header reset to zero on a direct lab reload. [Pages run 47628397424](https://github.com/ManeeshNandan/CurioVerse/actions/runs/47628397424) succeeded. RC4 corrects the route-level header initialization and keeps the update checks mandatory.
+
+## RC4 and stable gates
 
 - [ ] All Node syntax, unit and worker lifecycle tests pass for the candidate commit.
 - [ ] Chromium, Firefox and WebKit regression jobs pass, including unavailable-origin navigation in each and emulated network-offline reload in Chromium/Firefox.
@@ -25,4 +29,4 @@ Commit `62f80d740acac8575ee9b1e346cac45cfcb7d1fa`, [CI run 47627927779](https://
 - [ ] Physical iOS, Android and desktop installation, true offline reload, update, narration and printing.
 - [ ] Dependency and security/privacy review, including hosting limitations described in SECURITY.md.
 
-Record evidence with environment, date and commit. Do not promote or tag a stable release before these gates are satisfied. Browser emulation is not physical-device evidence. RC3 retains 24 labs and all previously earned progress.
+Record evidence with environment, date and commit. Do not promote or tag a stable release before these gates are satisfied. Browser emulation is not physical-device evidence. RC4 retains 24 labs and all previously earned progress.

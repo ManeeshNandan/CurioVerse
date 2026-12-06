@@ -1,10 +1,10 @@
 'use strict';
 // Cache only the versioned, same-origin application shell. Never intercept other sites.
-const VERSION='1.0.0-rc.3',PREFIX='curioverse-shell-'+encodeURIComponent(self.registration.scope)+'-',CACHE=PREFIX+VERSION;
+const VERSION='1.0.0-rc.4',PREFIX='curioverse-shell-'+encodeURIComponent(self.registration.scope)+'-',CACHE=PREFIX+VERSION;
 const FILES=['index.html','style.css','models.js','earth-labs.js','life-labs.js','engineering-labs.js','learning.js','languages.js','backup.js','classroom.js','quiz-locales.js','app.js','pwa.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 // Generated SHA-256 manifest. See scripts/update-shell-manifest.cjs.
 const DIGESTS={
-  "index.html": "245643290277b7d2dbff88f085677ed18f604e331c465cddc17a9290b954e92f",
+  "index.html": "194cb1b69a64e7ef8924bfa39361637b09a3edab54d57ec67d4ae740632e58b6",
   "style.css": "de9c2a8b39d39b9ec809e23dec599220db4b4fb4537df207318aed0c00101713",
   "models.js": "7bcc1ce44c40974372b8e6a8b0e6cf62d5601702af924d9f2fb6e04a7548f533",
   "earth-labs.js": "9b6d85a1e7d5872b0fb87012d9ef7156040e0ccd5dcd66d03347a4f681bb7d65",
@@ -15,7 +15,7 @@ const DIGESTS={
   "backup.js": "111835c0d70b2811c4b3a90b3020867d5dd2177c5737ea6a17fbbd7b50deea77",
   "classroom.js": "ee313edb67c6299c2abc5daaa608f3b3bffe56035ab559a7be39714962b15963",
   "quiz-locales.js": "314e1b0bbe81729841bd87b044c3b8917a9e304dc09a19ae7156218196367417",
-  "app.js": "bfdc9121096cbeba15172565e2d7a55d65a1633495c9e62e5a6bf149ae904250",
+  "app.js": "b09d787231a565eaf40a65129df6653b16a84a592f708b8192264c313ef50b63",
   "pwa.js": "5160c7fe2cb18de49157e3dcbbdc90176ffadc229843e98a2daeb5e620291fa8",
   "manifest.webmanifest": "17b33b23ad48fd03c5cc5938fbdcb06f57ce3e726db847996db1386a7e9daad7",
   "icon.svg": "caace03db58e9e8f52d343aa8b768f0ddf38a447c9956d8f10bb01148274d6d1",

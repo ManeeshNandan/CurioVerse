@@ -30,6 +30,7 @@ const server=http.createServer((req,res)=>{
   await tab.waitForFunction(v=>document.querySelector('meta[name=curioverse-version]')?.content===v,nextVersion,{timeout:30000});
   await tab.waitForFunction(()=>document.querySelector('#offline-status').textContent.includes('Offline ready'));
   assert.match(await tab.locator('#stars').innerText(),/1 \/ 24/);
+  assert.deepEqual(await tab.evaluate(()=>JSON.parse(localStorage.getItem('curioverse-stars-v1'))),['light']);
  }
  console.log('Update qualification passed: '+engine+' rejected partial deployment, activated coherent successor, preserved progress across tabs.');
  }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});

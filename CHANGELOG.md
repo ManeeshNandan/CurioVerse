@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.4
+
+- Fixed the progress header on every initial or reloaded route, including direct lab and classroom links. The previous update regression showed the default zero-star header even with saved achievements.
+- Preserved the full three-engine update regression and added storage assertions and direct-route reload coverage.
+- Regenerated the SHA-256 shell manifest for the changed assets. No new labs or stable tag.
+
 ## 1.0.0-rc.3
 
 - Added embedded SHA-256 validation for all 17 shell assets, independently verified by Node in CI.
