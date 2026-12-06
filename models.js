@@ -6,4 +6,31 @@ function circuit(voltage,resistance,closed){const current=closed?voltage/resista
 function rgb(r,g,b){return [r,g,b].map(v=>Math.round(Math.max(0,Math.min(100,v))*255/100));}
 function magnet(poleA,poleB,distance){return {attract:poleA!==poleB,strength:1/distance**2};}
 function plant(light,water){const score=Math.min(light,water);return {score,condition:score>=65?'Thriving':score>=30?'Growing slowly':'Struggling'};}
-const api={G,fall,orbit,circuit,rgb,magnet,plant};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CurioModels=api;})(globalThis);
+// Earth science labs: explicitly idealized models, not hazard or weather forecasts.
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function weather(temp,humidity,cooling){
+  const rh=clamp(humidity,1,100),a=17.625,b=243.04;
+  const gamma=Math.log(rh/100)+a*temp/(b+temp),dew=b*gamma/(a-gamma),cooled=temp-cooling;
+  return {dew,cooled,cloud:cooled<=dew+1e-9};
+}
+function volcano(gas,viscosity){
+  const index=clamp(gas,0,100)*clamp(viscosity,0,100)/100;
+  return {index,style:index>=60?'More explosive':index>=25?'Mixed style':'Gentler flow'};
+}
+function waterCycle(sun,cooling,days){
+  let sea=100,cloud=0,land=0,rain=0,evaporated=0;
+  for(let i=0;i<clamp(Math.floor(days),0,30);i++){
+    const e=sea*clamp(sun,0,100)/100*.2;sea-=e;cloud+=e;evaporated+=e;
+    const p=cloud*clamp(cooling,0,100)/100*.5;cloud-=p;land+=p;rain+=p;
+    const r=land*.25;land-=r;sea+=r;
+  }
+  return {sea,cloud,land,rain,evaporated};
+}
+function earthquake(magnitude,distance){
+  return {p:distance/6,s:distance/3.5,gap:distance/3.5-distance/6,energy:10**(1.5*(magnitude-3))};
+}
+function ocean(depth,clarity){
+  const k=.015+(.12-.015)*(1-clamp(clarity,0,100)/100);
+  return {light:100*Math.exp(-k*depth),pressure:1+depth/10};
+}
+const api={G,fall,orbit,circuit,rgb,magnet,plant,weather,volcano,waterCycle,earthquake,ocean};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CurioModels=api;})(globalThis);
